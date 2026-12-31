@@ -1,10 +1,17 @@
-# 像素传染 V3 — 双树战争（实验版：起点 Y 可不同）
+# 像素传染 V3 — 双树战争（激进实验版）
 
-> 这是起点实验版：只放宽双方初始 Y，列仍左右镜像；原版保持同 y，地址：https://chaojidafanshu.github.io/pixel-infection/ 。本版用于对比实验，不替换原版。
+> 激进实验版：起点 Y 可不同；兵种更强、移动速度有差异、外观区分更大；进攻/游击会佯攻、突袭和走侧翼。原版保持原规则，地址：https://chaojidafanshu.github.io/pixel-infection/ 。本版用于对比实验，不替换原版。
 
 V3 是“像素传染”的当前实现。它是一个单文件 Canvas/JS 模拟：两棵固定的树在 180×180 环面陆地上生长、争夺领土、生产士兵、修建建筑并互相消耗。V1/V2 是独立保留分支，不覆盖。
 
 当前主文件是 [index.html](index.html)，没有依赖、没有构建步骤。
+
+## 实验版改动
+
+- 起点：随机/手动都允许双方 Y 不同；列仍左右镜像；手动双方 Y 可编辑。
+- 兵种：基础 HP `[7,10,6,1,1,11,2,6,12]`；近战伤害 `[2,3,2,1,1,3,1,2,4]`；移动间隔 `[4,2,3,5,4,6,4,5,7]` tick/步；攻坚/射手/爆破射手伤害也上调。
+- 外观：9 个兵种有不同体型、头饰、背包装备和武器轮廓。
+- AI：进攻/游击分主攻/佯攻/突袭；佯攻打高防高价值目标，突袭打低防经济/炮塔；佯攻/突袭先走偏离直路的侧翼 via；目标评分按 9×9 扇区防守密度，不再只看最近距离。
 
 ## 运行
 
@@ -194,7 +201,7 @@ attack/defend/guerrilla/balanced → defense/assault/growth/energy/production/lo
   - 节奏与压力会参与决策：僵持时提高 attack/guerrilla 偏置，退守时提高 defend，核心危急时加防御权重；economy 的 stress/reserve/repair 会压低 attack 偏置、提高 balanced/defend；horizon 的 deadlock 会惩罚当前策略偏置并扩大 UCB 探索，breakout/collapse 分别提高 attack/defend；试错奖励也包含节奏项。通过试错奖励更新四种策略权重；决策后用 `commitUntil` 锁定，覆盖普通 `strategyChoice`，但保留 UCB 探索。
 - GrandBrain 的 `intel` 记录敌方核心、工厂、结构、军力坐标，以及己方对应位置；这是本版本新增的对手位置信息层。
 - ThinkTank 每 120 tick 扫描敌方核心/工厂/结构候选（临时野战掩体/兵营不作为战略候选），计算目标价值、局部防御、路径风险、距离、未完成进度、附近战地汇报和“脏目标”经济弱点奖励；输出 `plan`、`candidates`、`ownExposure` 与 `cannonTarget`。`focus` 每个 `BRAIN_DECISION_EPOCH=600` tick 结算一次：有效伤害少于 `max(0.75, maxHp×6%)` 会进入 `focus.stalled`，单点 chip 伤害不会重置停滞时钟；`progressNeed/progressWindow` 可审计；`plan.stalledTarget`、`plan.stuckTargets`、`plan.alternative`、`plan.recommendation` 记录诊断。`press` 表示当前目标被加分后仍最优，`switch` 表示已有其他候选反超，`retarget` 表示当前目标未停滞但被更好的目标替换。收到 `macro-deadlock` 时仍对上一目标所在 9×9 扇区加惩罚，并把第二弱点换到不同扇区（`plan.macroDeadlock`、`reason=deadlock-sector-diversify` 可审计）。
-- ThinkTank 把前沿三轴改写为“弱点 + 第二弱点 + 敌核”，并持久化在 `brain.thinkTankPlan`；`buildBattlePlan` 每个 brain tick 复用它，`battleGoalFor` 对 core/nest/turret/energy 等所有轴都真正寻路。只有主动 major 才覆盖成三轴同核。己方暴露点用于防守炮位偏置，所选弱点用于进攻炮目标。
+- ThinkTank 把前沿三轴改写为“弱点 + 第二弱点 + 敌核”，并持久化在 `brain.thinkTankPlan`；均势计划会复用它，`battleGoalFor` 对 core/nest/turret/energy 等所有轴都真正寻路。激进实验版的 attack/guerrilla 会改用“主攻 + 佯攻 + 突袭”三轴，不再复用 ThinkTank 的三轴；只有主动 major 才覆盖成三轴同核。己方暴露点用于防守炮位偏置，所选弱点用于进攻炮目标。
 - 目标诊断通过消息总线发给 grand/tree/front/city：`target-stuck`、`target-press`、`target-switch`、`target-better`；四个脑都会回执。GrandBrain 在 press 时提高 attack 偏置；CityBrain 根据 press 目标把 siege/bomber（结构）或 raider/bomber（核心/工厂）加入生产 quota；FrontBrain 在防御允许时把普通 attack 的驻军召回比例提高 0.15；TreeBrain 在非 alert 防御下释放 2 点普通 reserve。目标停滞会保留历史记忆，避免在 6 个 epoch 内重复回到同一个已知停滞目标。
 - 目标完成情况：`plan.target` 带 `hp / maxHp / progress`，面板显示目标进度百分比。
 - 同类对比：`grandBrains[f].comparison` 保存双方 9 种角色计数、核心、工厂、军力、结构、能量、领土、击杀/损失；面板显示“同类”。
@@ -451,10 +458,10 @@ cost: 50
 ### 战役与移动
 
 - `strategy` 不再强制 balanced：`strategyChoice` 从 power ratio、core threat、core damage、active structural signals、majorOffensive 计算 balanced/attack/defend/guerrilla 分数，取最高者；
-- attack 时 battle plan 把两个 squad 放到目标轴（普通仍是目标轴 + 两个支撑轴）；majorOffensive 仍为三个 core 轴；
+- 激进实验版：attack/guerrilla 时 battle plan 把三队拆成主攻（薄弱目标）、佯攻（高防高价值，吸守军）、突袭（低防经济/炮塔，走侧翼 via）；balanced 仍用 ThinkTank/breach/gate 轴；majorOffensive 仍为三个 core 轴；
 - 旧投票菜单已移除；当前使用连续分数，不是固定阈值；
 - 6000 tick 审计：青栎进入过 attack，双方仍存活；大多数时刻仍 balanced，不是每 tick 乱切。
-- `buildBattlePlan` 生成三轴；普通计划为目标轴 + breach/gate 分散轴；大进攻为三轴 core 集中。
+- `buildBattlePlan` 生成三轴；均势计划为 ThinkTank/目标轴 + breach/gate 分散轴；激进实验版的进攻/游击为主攻 + 佯攻 + 突袭（带侧翼 via）；大进攻为三轴 core 集中。
 - 攻击波现在是**混编包**而不是单刷突击兵：`ATTACK_ROLE_PACKAGES` 按总攻/强攻/突击兵/进攻/反击/大进攻配置，包含突击兵、攻坚兵、爆破兵、射手、爆破射手；目标为 fort/其他结构时优先 siege+bomber，目标为 nest 时优先 spitter+heavy archer。
 - 攻击波以 waveCap 和 energy 为真实限制，允许超出 standing army cap 形成有限波次；出厂通知会列出本次角色组合。
 - 多工厂是生产上限：每工厂实际出生由 `NEST_SPAWN_INTERVAL=15` 硬限制，多工厂独立冷却并叠加；`wavePerNest = max(2, ceil(waveCap / nestCount))`；`NEST_BROOD_RATE` 仍作为 brood 积累率。
@@ -472,6 +479,7 @@ cost: 50
 - 地表使用 24 阶低饱和苔地/草甸调色板，叠加草簇、野花、卵石、三叶草和蕨类；它们在空地绘制，不改变任何碰撞或资源规则。
 - 树：枝条改成带连接的细枝节点，叶片为带叶脉、阴影和高光的圆润叶形；**无旋转、无朝向**。双方配色改为“灰绿 × 陶土”：青栎用灰绿/青灰/橄榄/苔绿/枯草，赤枫用陶土/赭石/铜/灰褐/枯金；每阵营 5 个色族按树级色相 + 平滑场 + 轻微抖动混合，17% 叶片带镶边副叶作为新组合，避免随机撞色。
 - 建筑：兵营、住房、工坊、能量站、工厂、墙/弩塔和重炮都重画；加入屋顶层、木梁、烟囱、窗光、旗帜、烟气和层级小标记。
+- 实验版士兵：9 个兵种有不同体型、头饰、背包装备和武器轮廓；移动更快的兵种走步动画也更频繁。
 - 地图 HUD、小地图、图例和战况栏里的两个阵营面板同步到森林主题；面板背景不再是纯黑。
 - 渲染从固定 30 fps 改为自适应 16/24/32 ms：便宜时 60 fps，重局时自动回落到 40/30 fps，避免堆积帧。
 - 战争开始时间：`PEACE_TICKS=3000`。

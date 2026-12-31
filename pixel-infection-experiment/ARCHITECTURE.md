@@ -295,7 +295,8 @@ global energy[f] → 核心回复（saving major 项目取 50%）→ upkeep → 
 ## 7. FrontBrain 与战斗
 
 - `buildBattlePlan` 生成 target、三轴、squad 数量；
-- 普通：core + breach/gate 分散；
+- 均衡：core + breach/gate 或 ThinkTank 弱点轴；
+- 激进实验版进攻/游击：主攻薄弱目标 + 佯攻高防高价值 + 突袭低防经济/炮塔；佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；
 - 大进攻：core + core + core 集中；
 - `dispatchAttackSignals` 给最近单位写 `defenseRequest`；信号到期或目标存亡生成 `lastDefenseReports`；
 - SquadGroup v1 三班组 + 任务板；
