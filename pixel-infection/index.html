@@ -267,7 +267,7 @@ details.note summary:hover{color:#f0ead9}
 details.note[open] summary{margin-bottom:7px}
 details.note b{color:#dfeadb}
 .rule-sub{color:#7f9b88}
-/* 晨雾林地主题：不再使用近黑底；地图是苔原、叶光与远方落日。 */
+/* 低饱和暮色林地主题：暖灰、苔绿、陶土；减少荧光和发光。 */
 :root{
   --paper:#1b4a41;--white:#205246;--land:#3a664e;--muted:#bfd0bd;--line:#396755;
   --panel:#163f37;--card:#12352f;--accent:#ffd08a;--mint:#9de3bd;
@@ -412,6 +412,110 @@ body:not(.ui-ready) label:has(#showAir),
 body:not(.ui-ready) label:has(#airOpacity),
 body:not(.ui-ready) .stat:has(#statO2),
 body:not(.ui-ready) .stat:has(#statSeed){display:none}
+
+/* 低饱和暮色林地：暖灰 + 苔绿 + 陶土，减少荧光和发光。 */
+:root{
+  --paper:#131714;--white:#1a1f1b;--land:#465a48;--muted:#a7b1a6;--line:#334039;
+  --panel:#1a211c;--card:#151b17;--accent:#c9a66b;--mint:#9cbaa4;--ink:#e6e0d2;
+}
+html{background:#111411;scrollbar-color:#4a5c4e #151b17}
+body{
+  background:
+    radial-gradient(ellipse 84% 58% at 16% -4%, rgba(196,170,120,.07), transparent 58%),
+    radial-gradient(ellipse 72% 58% at 88% 12%, rgba(120,150,130,.06), transparent 56%),
+    radial-gradient(ellipse 88% 64% at 48% 112%, rgba(90,105,80,.08), transparent 62%),
+    linear-gradient(155deg,#1b211c 0%,#151b17 55%,#111513 100%);
+  color:var(--ink);
+}
+header .eyebrow{color:#b7a37f;text-shadow:none}
+header h1{color:#eee7d7;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+header p{color:#a6b0a5}
+.live{color:#c4d0c3;border-color:#3f5145;background:rgba(24,32,27,.72);box-shadow:inset 0 0 14px rgba(160,190,165,.04)}
+.live i{background:#8fa98f;box-shadow:0 0 8px rgba(143,169,143,.45)}
+.stage{background:linear-gradient(145deg,#1d241f,#171d19);border-color:#3a4a3f;box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 0 60px rgba(190,210,190,.015)}
+.canvas#terrain,#terrain{background:#3b4b3d;border-color:#4f5c4c;box-shadow:0 0 0 1px rgba(0,0,0,.4),inset 0 0 60px rgba(0,0,0,.14)}
+.map-viewport{background:#3b4b3d;border-color:#5b624f;box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 0 70px rgba(0,0,0,.14)}
+.map-viewport::after{background:radial-gradient(ellipse at 16% 0%, rgba(210,190,150,.06), transparent 43%),radial-gradient(ellipse at 83% 104%, rgba(0,0,0,.18), transparent 58%),linear-gradient(150deg, rgba(210,190,150,.03), transparent 38%);box-shadow:inset 0 0 70px rgba(0,0,0,.16)}
+.map-viewport canvas#terrain,.map-viewport canvas.terrain-clone{background:#3b4b3d}
+.zoom-controls{background:rgba(22,28,24,.94);border-color:#4a5a4c;color:#e4e0d0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.zoom-controls button{background:#26302a;color:#e4e0d0;border-color:#465748}
+.zoom-controls button:hover{background:#303c33;border-color:#6a7f6d}
+#minimap{background:#334236;border-color:#6e6a4e;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.map-hud{background:rgba(22,28,24,.9);border-color:#6f6548;color:#e8e2d2;box-shadow:0 5px 18px rgba(0,0,0,.3)}
+.map-hud-a{color:#94b39a}
+.map-hud-b{color:#c79e80}
+.map-hud-vs{color:#95845f}
+.map-hud-peace{color:#c9b27f}
+.map-hud b{color:#e8e0c8}
+.map-hud small{color:#8f9d90}
+.cell-info{background:rgba(24,31,26,.97);border-color:#5c6a5a;color:#e6e2d4;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.panel{background:linear-gradient(158deg,#1c241e,#151b17);border-color:#3d4d40;box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 0 45px rgba(190,210,190,.015)}
+.panel-head b{color:#e3dfd0}
+.panel-head span{color:#8f9e91}
+.faction{background:linear-gradient(155deg,#1b221d,#161c18);border-color:#34443a;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.faction-a{background:linear-gradient(155deg,rgba(42,58,49,.72),rgba(24,32,27,.92));border-color:#46594b}
+.faction-b{background:linear-gradient(155deg,rgba(58,48,40,.72),rgba(30,26,23,.92));border-color:#5a4a3c}
+.faction-a .faction-head b{color:#d5e3d4}
+.faction-b .faction-head b{color:#e8d8c4}
+.faction:before{box-shadow:none}
+.faction-a:before{background:#7fa58c}
+.faction-b:before{background:#c08f70}
+.faction-swatch{box-shadow:none}
+.faction-sub{color:#8f9e91}
+.faction-meta{color:#aeb9ac}
+.faction-meta b{color:#e8e0d0}
+.fstat{background:rgba(24,32,27,.7);border-color:#334238}
+.fstat small{color:#96a396}
+.stat{background:linear-gradient(155deg,#1e2620,#161c18);border-color:#3b4a3f}
+.ledger{background:rgba(24,32,27,.6);border-color:#3b4a3f;color:#a9b4a8}
+.ledger b{color:#e8e0d0}
+button{background:#26312a;border-color:#465749;color:#e6e1d2;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button:hover{background:#303c33;border-color:#6a7f6d;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+button.primary{background:linear-gradient(180deg,#d7b781,#be965e);color:#211a10;border-color:#d7b781;box-shadow:0 6px 18px rgba(190,160,110,.16),inset 0 1px 0 rgba(255,255,255,.28)}
+button.primary:hover{background:linear-gradient(180deg,#e5c994,#c9a26a)}
+.policy-row select,.start-row input[type=number],.ledger input,.library-panel select{background:#1e2620;color:#e6e0d2;border-color:#3f4e42}
+.start-row button{background:#212a24;color:#e6e0d2;border-color:#3f4e42}
+.role-controls button{background:#212a24;color:#d8e2d5;border-color:#354338}
+.role-controls button:hover{background:#2b372f;border-color:#526554}
+.gene-build,.morph-panel,.gene-drawer,.library-panel,.role-summary{background:rgba(24,32,27,.6);border-color:#3a4a3e;color:#b9c4b8}
+.morph-gene{color:#b9c4b8}
+.morph-gene b{color:#e8e0d0}
+.gene-build small,.morph-title,.gene-drawer>summary{color:#9cbaa4}
+.library-panel select,.library-panel button{background:#1e2620;color:#e6e0d2;border-color:#4a5547}
+details.note{color:#aeb9ac;border-top-color:#3a4a3e}
+details.note b{color:#e6e0d2}
+details.note summary{color:#d9e2d4}
+.log{background:rgba(16,21,18,.55);border-color:#334238}
+.log .entry.plant:before{color:#8fae98}
+.log .entry.termite:before{color:#b8a18e}
+.log .entry.resin:before{color:#c9a66b}
+.log .entry.overgrow:before{color:#a391b0}
+.log .entry.a:before{color:#78a48f}
+.log .entry.b:before{color:#b8886d}
+.log .entry.fort:before{color:#b3a37f}
+.log .entry.battle:before{color:#c3a66e}
+.log .entry.turf:before{color:#b8aa82}
+.major-log-head{color:#b3a37f}
+.major-log{background:rgba(35,30,18,.35);border-color:#4a3f29;color:#d6c8a6}
+.modal{background:rgba(5,8,7,.76)}
+.modal-card{background:linear-gradient(160deg,#1c241e,#121814);border-color:#465a4b;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.modal-head{background:rgba(12,17,14,.6);border-bottom-color:#354438}
+.modal-head b{color:#e8e2d2}
+.help-section h3{color:#c9a66b}
+.faction-detail{border-top-color:#354438}
+.faction-detail>summary{color:#c4d1c4}
+.faction-detail>summary::before{color:#8fae98}
+.role-summary{background:rgba(24,32,27,.6);border-color:#354438;color:#a6b2a6}
+.role-summary b{color:#e6e0d2}
+.hierarchy-summary{border-color:#4a3f2c;background:rgba(35,30,18,.28);color:#c3b18d}
+.role-summary.grand-axis-summary{border-color:#3a4a3e;background:rgba(24,32,27,.5);color:#a9b7aa}
+.defense-controls{color:#c3b18d}
+.role-controls{color:#8f9e91}
+.victory-banner b{color:#e6d2a0;text-shadow:0 0 24px rgba(200,170,110,.5)}
+.victory-banner small{color:#c9b27f;text-shadow:0 0 14px rgba(200,170,110,.4)}
+.speed-label{color:var(--muted)}
+label{color:#b2bcb0}
+.modal-body .legend{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -450,32 +554,32 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       </div>
       <div class="victory-banner" id="victoryBanner"><b id="victoryText"></b><small id="victorySub"></small></div>
       <div class="legend">
-        <span><i class="sw" style="background:#5ed69a"></i>青栎叶</span>
-        <span><i class="sw" style="background:#4a9064"></i>青栎枝</span>
-        <span><i class="sw" style="background:#80e8c8"></i>青栎核</span>
-        <span><i class="sw" style="background:#f29a5c"></i>赤枫叶</span>
-        <span><i class="sw" style="background:#a65232"></i>赤枫枝</span>
-        <span><i class="sw" style="background:#f6d18a"></i>赤枫核</span>
-        <span><i class="sw" style="background:#27b37b"></i>步兵（盾）</span>
-        <span><i class="sw" style="background:#e04848"></i>突击兵（双刃）</span>
-        <span><i class="sw" style="background:#ff8a1f"></i>爆破兵（炸弹）</span>
-        <span><i class="sw" style="background:#7ccf3a"></i>施工兵</span>
-        <span><i class="sw" style="background:#20a7c7"></i>维修兵</span>
-        <span><i class="sw" style="background:#9a5ae0"></i>攻坚兵（拆墙/炮台）</span>
-        <span><i class="sw" style="background:#356fe0"></i>工程兵（筑修）</span>
-        <span><i class="sw" style="background:#e3c21d"></i>射手（远程）</span>
-        <span><i class="sw" style="background:#b58cff"></i>爆破射手（8 HP，范围溅射）</span>
-        <span><i class="sw" style="background:#ffd84a"></i>精锐（金环，+2 HP / +1 伤害，额外能量训练）</span>
-        <span><i class="sw" style="background:#b0d8c0"></i>野战掩体/兵营（FrontBrain 前线临时结构）</span>
-        <span><i class="sw" style="background:#7dffd0"></i>青栎阵营（绿色头盔带/光晕）</span>
-        <span><i class="sw" style="background:#ffcf9a"></i>赤枫阵营（橙色头盔带/光晕）</span>
-        <span><i class="sw" style="background:#386056"></i>青栎方块</span>
-        <span><i class="sw" style="background:#603c35"></i>赤枫方块</span>
-        <span><i class="sw" style="background:#e7d6a2"></i>弩塔（1x1，反士兵）</span>
-        <span><i class="sw" style="background:#d7a06f"></i>重炮台（2x2，溅射）</span>
-        <span><i class="sw" style="background:#ffcc5c"></i>工厂</span>
-        <span><i class="sw" style="background:#14482f"></i>青栎领土</span>
-        <span><i class="sw" style="background:#4e2319"></i>赤枫领土</span>
+        <span><i class="sw" style="background:#87a98c"></i>青栎叶</span>
+        <span><i class="sw" style="background:#6f8f78"></i>青栎枝</span>
+        <span><i class="sw" style="background:#cddccf"></i>青栎核</span>
+        <span><i class="sw" style="background:#b8906e"></i>赤枫叶</span>
+        <span><i class="sw" style="background:#9a6f58"></i>赤枫枝</span>
+        <span><i class="sw" style="background:#e3cfaa"></i>赤枫核</span>
+        <span><i class="sw" style="background:#6f9d84"></i>步兵（盾）</span>
+        <span><i class="sw" style="background:#b56f68"></i>突击兵（双刃）</span>
+        <span><i class="sw" style="background:#c58d5e"></i>爆破兵（炸弹）</span>
+        <span><i class="sw" style="background:#8e9f6e"></i>施工兵</span>
+        <span><i class="sw" style="background:#6d96a4"></i>维修兵</span>
+        <span><i class="sw" style="background:#8e7fa2"></i>攻坚兵（拆墙/炮台）</span>
+        <span><i class="sw" style="background:#6e82a8"></i>工程兵（筑修）</span>
+        <span><i class="sw" style="background:#b3a06e"></i>射手（远程）</span>
+        <span><i class="sw" style="background:#9b8db0"></i>爆破射手（8 HP，范围溅射）</span>
+        <span><i class="sw" style="background:#d2b87a"></i>精锐（金环，+2 HP / +1 伤害，额外能量训练）</span>
+        <span><i class="sw" style="background:#a7b9a8"></i>野战掩体/兵营（FrontBrain 前线临时结构）</span>
+        <span><i class="sw" style="background:#8fae98"></i>青栎阵营（青绿头盔带）</span>
+        <span><i class="sw" style="background:#c09a7c"></i>赤枫阵营（陶土色头盔带）</span>
+        <span><i class="sw" style="background:#5d7464"></i>青栎方块</span>
+        <span><i class="sw" style="background:#7a5e4e"></i>赤枫方块</span>
+        <span><i class="sw" style="background:#d0c09a"></i>弩塔（1x1，反士兵）</span>
+        <span><i class="sw" style="background:#b99472"></i>重炮台（2x2，溅射）</span>
+        <span><i class="sw" style="background:#c9ad6e"></i>工厂</span>
+        <span><i class="sw" style="background:#40584b"></i>青栎领土</span>
+        <span><i class="sw" style="background:#6c5040"></i>赤枫领土</span>
       </div>
     </section>
 
@@ -500,7 +604,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
 
       <div class="faction faction-a">
         <div class="faction-head">
-          <span class="faction-swatch" style="background:#60f0a4"></span>
+          <span class="faction-swatch" style="background:#8fae98"></span>
           <b>青栎</b><span class="faction-sub">QUERCUS</span>
         </div>
         <div class="faction-grid">
@@ -579,7 +683,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
 
       <div class="faction faction-b">
         <div class="faction-head">
-          <span class="faction-swatch" style="background:#ff844e"></span>
+          <span class="faction-swatch" style="background:#c09a7c"></span>
           <b>赤枫</b><span class="faction-sub">ACER</span>
         </div>
         <div class="faction-grid">
@@ -1199,7 +1303,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
   }
   const CT_U = 0, CT_R = 1, CT_V = 2, CT_D = 3;
   const CORE_TYPE_NAME = ["U", "R", "V", "D"];
-  const CORE_TYPE_COLOR = [[210, 235, 220], [255, 205, 110], [105, 225, 170], [110, 170, 255], [205, 145, 255]];
+  const CORE_TYPE_COLOR = [[206, 222, 208], [234, 212, 174], [150, 196, 170], [150, 176, 208], [188, 170, 210]];
   const CORE_SPORE_FACTOR = [0.6, 1.8, 0.5, 0.25, 0.4];
   const CORE_GROWTH_FACTOR = [1.0, 0.8, 1.55, 0.78, 1.0];
   const DEFAULT_BRAIN_GENES = Object.freeze({ burstN: 1, reserve: 1.3437, coat: 0.2906, theta: 0.5, raidVision: 12, raidRange: 28, fortifyThreat: 1, bomberThreshold: 4, decisionNoise: 0.8, coordExpand: 0.5, coordFront: 0.4, coordCluster: 0.5, coordAlert: 0.5, coordDispersal: 0.5 });
@@ -17049,66 +17153,66 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
   const mpx = macroImg.data;
   const SCALE = canvas.width / N;
 
-  // 明亮苔地视觉调色板：24 个相邻色阶，随平滑噪声在地图上流动。
+  // 低饱和苔地视觉调色板：24 个相邻色阶，随平滑噪声在地图上流动。
   const TERRAIN_VISUAL_PALETTE = [
-    [47, 79, 54], [53, 88, 57], [59, 95, 60], [65, 102, 62], [71, 108, 63], [78, 114, 65],
-    [86, 119, 67], [95, 123, 68], [104, 124, 69], [112, 121, 68], [116, 112, 66], [108, 102, 64],
-    [100, 96, 62], [92, 96, 62], [83, 99, 65], [76, 105, 72], [69, 101, 74], [64, 96, 72],
-    [76, 106, 68], [89, 110, 64], [102, 116, 68], [82, 94, 58], [68, 88, 57], [58, 81, 55],
+    [74, 88, 72], [78, 92, 75], [82, 96, 78], [86, 100, 80], [90, 104, 82], [94, 108, 84],
+    [98, 111, 86], [102, 113, 88], [105, 114, 88], [108, 113, 87], [111, 111, 85], [112, 108, 83],
+    [111, 105, 81], [108, 103, 80], [104, 101, 79], [100, 99, 79], [96, 98, 79], [92, 96, 79],
+    [88, 95, 78], [85, 94, 77], [83, 92, 76], [81, 90, 74], [78, 88, 72], [75, 86, 70],
   ];
-  const C_LAND = [72, 104, 62];
-  const C_TURF_A = [36, 101, 72];
-  const C_TURF_A_1 = [32, 87, 64];
-  const C_TURF_A_2 = [29, 76, 58];
-  const C_TURF_A_3 = [25, 63, 50];
-  const C_TURF_B = [113, 64, 43];
-  const C_TURF_B_1 = [97, 53, 36];
-  const C_TURF_B_2 = [84, 47, 33];
-  const C_TURF_B_3 = [69, 38, 28];
-  const C_SHALLOW = [47, 103, 108];
-  const C_DEEP = [10, 34, 51];
-  const C_A_BRANCH = [70, 144, 100];
-  const C_A_BRANCH_0 = [58, 122, 86];
-  const C_A_BRANCH_1 = [70, 144, 100];
-  const C_A_BRANCH_2 = [88, 166, 110];
-  const C_A_BRANCH_3 = [108, 188, 126];
-  const C_A_LEAF = [82, 210, 144];
-  const C_A_LEAF_SHADOW = [24, 72, 53];
-  const C_A_CORE = [203, 255, 235];
-  const C_A_DEAD = [120, 128, 100];
-  const C_A_FORT = [92, 130, 108];
-  const C_A_NEST = [255, 207, 105];
-  const C_B_BRANCH = [166, 82, 50];
-  const C_B_BRANCH_0 = [132, 66, 43];
-  const C_B_BRANCH_1 = [166, 82, 50];
-  const C_B_BRANCH_2 = [190, 98, 62];
-  const C_B_BRANCH_3 = [214, 119, 76];
-  const C_B_LEAF = [244, 154, 92];
-  const C_B_LEAF_SHADOW = [86, 45, 31];
-  const C_B_CORE = [255, 216, 138];
-  const C_B_DEAD = [134, 102, 78];
-  const C_B_FORT = [132, 86, 69];
-  const C_B_NEST = [255, 174, 92];
+  const C_LAND = [80, 94, 78];
+  const C_TURF_A = [64, 92, 80];
+  const C_TURF_A_1 = [58, 84, 74];
+  const C_TURF_A_2 = [52, 76, 67];
+  const C_TURF_A_3 = [46, 68, 60];
+  const C_TURF_B = [112, 84, 68];
+  const C_TURF_B_1 = [100, 74, 60];
+  const C_TURF_B_2 = [88, 66, 54];
+  const C_TURF_B_3 = [76, 56, 46];
+  const C_SHALLOW = [64, 92, 92];
+  const C_DEEP = [28, 42, 48];
+  const C_A_BRANCH = [86, 112, 96];
+  const C_A_BRANCH_0 = [78, 102, 88];
+  const C_A_BRANCH_1 = [86, 112, 96];
+  const C_A_BRANCH_2 = [96, 124, 104];
+  const C_A_BRANCH_3 = [106, 136, 116];
+  const C_A_LEAF = [132, 164, 138];
+  const C_A_LEAF_SHADOW = [48, 66, 54];
+  const C_A_CORE = [212, 226, 214];
+  const C_A_DEAD = [116, 122, 108];
+  const C_A_FORT = [102, 120, 108];
+  const C_A_NEST = [220, 196, 148];
+  const C_B_BRANCH = [122, 88, 72];
+  const C_B_BRANCH_0 = [112, 82, 68];
+  const C_B_BRANCH_1 = [122, 88, 72];
+  const C_B_BRANCH_2 = [134, 96, 78];
+  const C_B_BRANCH_3 = [146, 106, 86];
+  const C_B_LEAF = [184, 146, 112];
+  const C_B_LEAF_SHADOW = [70, 48, 38];
+  const C_B_CORE = [232, 216, 190];
+  const C_B_DEAD = [122, 104, 92];
+  const C_B_FORT = [122, 98, 84];
+  const C_B_NEST = [216, 176, 132];
   // 叶片颜色是编辑过的色族：相邻色族之间做平滑混合，避免随机撞色。
   // tip 是叶缘/副叶的提亮色；少数叶片会得到以前没有的“镶边”组合。
   const LEAF_COLOR_FAMILIES = {
     0: [
-      { young: [78, 214, 148], old: [126, 192, 130], tip: [224, 246, 186] }, // 翡翠
-      { young: [64, 196, 156], old: [112, 184, 148], tip: [208, 238, 200] }, // 玉青
-      { young: [146, 208, 120], old: [176, 198, 118], tip: [238, 236, 172] }, // 嫩苔
-      { young: [110, 180, 112], old: [146, 178, 108], tip: [220, 226, 176] }, // 松苔
-      { young: [190, 198, 116], old: [202, 188, 106], tip: [254, 236, 176] }, // 日金
+      { young: [124, 154, 124], old: [148, 160, 126], tip: [210, 218, 190] }, // 灰绿
+      { young: [116, 148, 136], old: [140, 160, 138], tip: [204, 216, 200] }, // 青灰
+      { young: [148, 162, 114], old: [170, 174, 122], tip: [224, 224, 184] }, // 橄榄
+      { young: [128, 150, 116], old: [150, 162, 114], tip: [212, 216, 178] }, // 苔绿
+      { young: [174, 174, 120], old: [184, 174, 112], tip: [230, 222, 180] }, // 枯草
     ],
     1: [
-      { young: [242, 160, 90], old: [208, 145, 86], tip: [255, 220, 158] }, // 琥珀
-      { young: [232, 128, 70], old: [198, 118, 74], tip: [255, 200, 150] }, // 柿橙
-      { young: [210, 136, 82], old: [181, 124, 78], tip: [250, 211, 156] }, // 铜
-      { young: [190, 96, 76], old: [160, 92, 74], tip: [238, 176, 150] }, // 丹砂
-      { young: [226, 170, 92], old: [200, 158, 94], tip: [255, 230, 176] }, // 枫金
+      { young: [196, 152, 110], old: [178, 140, 104], tip: [230, 210, 178] }, // 陶土
+      { young: [188, 130, 100], old: [170, 122, 98], tip: [226, 196, 170] }, // 赭石
+      { young: [180, 146, 112], old: [164, 132, 104], tip: [226, 208, 178] }, // 铜
+      { young: [170, 116, 100], old: [152, 108, 96], tip: [216, 184, 164] }, // 灰褐
+      { young: [186, 158, 116], old: [172, 148, 108], tip: [228, 214, 178] }, // 枯金
     ],
   };
-  const C_O2 = [150, 220, 255];
-  const C_SCORCH = [85, 58, 42];
+  const C_O2 = [150, 188, 204];
+  const C_SCORCH = [84, 70, 58];
 
   // Macro layer palette: fewer hues, lower contrast; this palette is not used for the current render.
   const M_LAND = [18, 23, 18];
@@ -17176,15 +17280,15 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
     };
   }
 
-  const ROLE_COLORS = ["#27b37b", "#e04848", "#ff8a1f", "#7ccf3a", "#20a7c7", "#9a5ae0", "#356fe0", "#e3c21d", "#b58cff"];
+  const ROLE_COLORS = ["#6f9d84", "#b56f68", "#c58d5e", "#8e9f6e", "#6d96a4", "#8e7fa2", "#6e82a8", "#b3a06e", "#9b8db0"];
   function animalBodyColor(a) {
-    return ROLE_COLORS[a.role] || "#c8d4e6";
+    return ROLE_COLORS[a.role] || "#c4c9bd";
   }
   function drawHumanoid(a, x, y, renderAlpha) {
     const s = SCALE;
     const col = animalBodyColor(a);
-    const dark = a.faction === 0 ? "#102c24" : "#3d1e14";
-    const skin = a.faction === 0 ? "#dff3df" : "#ffe0c4";
+    const dark = a.faction === 0 ? "#24332a" : "#3a2c24";
+    const skin = a.faction === 0 ? "#dfe6d8" : "#ead8c4";
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(1.16, 1.16);
@@ -17193,8 +17297,8 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
     ctx.beginPath();
     ctx.ellipse(0, s * 0.34, s * 0.42, s * 0.18, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowColor = a.faction === 0 ? "rgba(110,255,190,.85)" : "rgba(255,175,105,.85)";
-    ctx.shadowBlur = s * 0.36;
+    ctx.shadowColor = a.faction === 0 ? "rgba(140,190,160,.4)" : "rgba(200,150,120,.4)";
+    ctx.shadowBlur = s * 0.14;
     const moving = a.moveAt != null && (t - a.moveAt) < CFG.ANIMAL_MOVE_EVERY;
     const stride = moving ? Math.sin((t + renderAlpha) * 2.8 + (a.home || 0) * 0.7) * s * 0.10 : 0;
     ctx.fillStyle = dark;
@@ -17217,64 +17321,64 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
     ctx.fillStyle = dark;
     ctx.beginPath(); ctx.arc(-s * 0.055, -s * 0.37, Math.max(0.6, s * 0.025), 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(s * 0.055, -s * 0.37, Math.max(0.6, s * 0.025), 0, Math.PI * 2); ctx.fill();
-    // Faction trim stays green/orange while the torso color identifies the role.
-    ctx.strokeStyle = a.faction === 0 ? "#7dffd0" : "#ffcf9a";
+    // Faction trim stays muted green/clay while the torso color identifies the role.
+    ctx.strokeStyle = a.faction === 0 ? "#9fbfa8" : "#c8a184";
     ctx.lineWidth = Math.max(1, s * 0.055);
     ctx.beginPath(); ctx.moveTo(-s * 0.15, -s * 0.43); ctx.lineTo(s * 0.15, -s * 0.43); ctx.stroke();
     ctx.lineCap = "round";
     if (a.role === ROLE_GUARD) {
-      ctx.fillStyle = a.faction === 0 ? "#72d8b0" : "#f0a070";
+      ctx.fillStyle = a.faction === 0 ? "#8fae98" : "#c09a7c";
       ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.07);
       ctx.beginPath(); ctx.arc(-s * 0.35, s * 0.02, s * 0.20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = "#f5f7ef"; ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.strokeStyle = "#ddd8c8"; ctx.lineWidth = Math.max(1, s * 0.06);
       ctx.beginPath(); ctx.moveTo(s * 0.29, -s * 0.14); ctx.lineTo(s * 0.48, s * 0.16); ctx.stroke();
     } else if (a.role === ROLE_RAIDER) {
-      ctx.strokeStyle = "#fff1e8"; ctx.lineWidth = Math.max(1, s * 0.055);
+      ctx.strokeStyle = "#e3dccb"; ctx.lineWidth = Math.max(1, s * 0.055);
       ctx.beginPath(); ctx.moveTo(-s * 0.30, -s * 0.22); ctx.lineTo(-s * 0.46, s * 0.15); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.30, -s * 0.22); ctx.lineTo(s * 0.46, s * 0.15); ctx.stroke();
     } else if (a.role === ROLE_BOMBER) {
-      ctx.fillStyle = "#ff5a2a"; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.fillStyle = "#c77f5c"; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.06);
       ctx.beginPath(); ctx.arc(-s * 0.30, s * 0.22, s * 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = "#ffe08a"; ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.strokeStyle = "#d3c08d"; ctx.lineWidth = Math.max(1, s * 0.05);
       ctx.beginPath(); ctx.moveTo(-s * 0.30, s * 0.07); ctx.lineTo(-s * 0.38, -s * 0.04); ctx.stroke();
     } else if (a.role === ROLE_WORKER) {
-      ctx.strokeStyle = "#e8ffe7"; ctx.lineWidth = Math.max(1, s * 0.055);
+      ctx.strokeStyle = "#dcd8c8"; ctx.lineWidth = Math.max(1, s * 0.055);
       ctx.beginPath(); ctx.moveTo(s * 0.24, s * 0.14); ctx.lineTo(s * 0.45, -s * 0.18); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.32, -s * 0.20); ctx.lineTo(s * 0.48, -s * 0.06); ctx.stroke();
     } else if (a.role === ROLE_CARRIER) {
-      ctx.fillStyle = "#3e7899"; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.fillStyle = "#647f8f"; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.06);
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(-s * 0.43, -s * 0.12, s * 0.16, s * 0.27, s * 0.06);
       else ctx.rect(-s * 0.43, -s * 0.12, s * 0.16, s * 0.27);
       ctx.fill(); ctx.stroke();
     } else if (a.role === ROLE_SIEGE) {
-      ctx.strokeStyle = "#ffe1e6"; ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.strokeStyle = "#e0d3c9"; ctx.lineWidth = Math.max(1, s * 0.07);
       ctx.beginPath(); ctx.moveTo(s * 0.26, s * 0.02); ctx.lineTo(s * 0.52, s * 0.02); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.35, -s * 0.14); ctx.lineTo(s * 0.35, s * 0.16); ctx.stroke();
     } else if (a.role === ROLE_ENGINEER) {
-      ctx.strokeStyle = "#e8efff"; ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.strokeStyle = "#d7d9d0"; ctx.lineWidth = Math.max(1, s * 0.06);
       ctx.beginPath(); ctx.moveTo(s * 0.23, s * 0.16); ctx.lineTo(s * 0.43, -s * 0.16); ctx.stroke();
-      ctx.fillStyle = "#dfe8ff"; ctx.fillRect(s * 0.36, -s * 0.25, s * 0.17, s * 0.11);
+      ctx.fillStyle = "#cfd2c8"; ctx.fillRect(s * 0.36, -s * 0.25, s * 0.17, s * 0.11);
     } else if (a.role === ROLE_SPITTER) {
-      ctx.strokeStyle = "#fff4a6"; ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.strokeStyle = "#d6cba1"; ctx.lineWidth = Math.max(1, s * 0.06);
       ctx.beginPath(); ctx.arc(s * 0.30, 0, s * 0.24, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.30, -s * 0.24); ctx.lineTo(s * 0.30, s * 0.24); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.30, 0); ctx.lineTo(s * 0.50, 0); ctx.stroke();
     } else if (a.role === ROLE_HEAVY_ARCHER) {
-      ctx.strokeStyle = "#ffb347"; ctx.lineWidth = Math.max(1, s * 0.08);
+      ctx.strokeStyle = "#c9a66b"; ctx.lineWidth = Math.max(1, s * 0.08);
       ctx.beginPath(); ctx.arc(s * 0.28, 0, s * 0.30, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.28, -s * 0.30); ctx.lineTo(s * 0.28, s * 0.30); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(s * 0.28, 0); ctx.lineTo(s * 0.58, 0); ctx.stroke();
-      ctx.fillStyle = "#ff6b35";
+      ctx.fillStyle = "#b98662";
       ctx.beginPath(); ctx.arc(s * 0.58, 0, s * 0.09, 0, Math.PI * 2); ctx.fill();
     }
     if (a.elite) {
-      ctx.strokeStyle = "#ffd84a";
+      ctx.strokeStyle = "#d2b87a";
       ctx.lineWidth = Math.max(1, s * 0.08);
       ctx.beginPath();
       ctx.arc(0, -s * 0.06, s * 0.56, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = "#ffd84a";
+      ctx.fillStyle = "#d2b87a";
       ctx.beginPath();
       ctx.arc(s * 0.35, -s * 0.52, Math.max(1, s * 0.09), 0, Math.PI * 2);
       ctx.fill();
@@ -17292,9 +17396,9 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       const bw = SCALE * 0.92, bh = Math.max(1.5, SCALE * 0.13);
       ctx.fillStyle = "rgba(0,0,0,.78)";
       ctx.fillRect(x - bw / 2, y - SCALE * 0.63, bw, bh);
-      ctx.fillStyle = ratio > 0.55 ? "#91ffb9" : ratio > 0.25 ? "#ffe06b" : "#ff6b6b";
+      ctx.fillStyle = ratio > 0.55 ? "#8fbf9c" : ratio > 0.25 ? "#c9b26f" : "#c07a70";
       ctx.fillRect(x - bw / 2, y - SCALE * 0.63, bw * ratio, bh);
-      ctx.strokeStyle = "rgba(255,255,255,.35)";
+      ctx.strokeStyle = "rgba(230,225,210,.25)";
       ctx.lineWidth = Math.max(0.6, SCALE * 0.03);
       ctx.strokeRect(x - bw / 2, y - SCALE * 0.63, bw, bh);
     }
@@ -17312,7 +17416,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       const sz = SCALE * d.size;
       ctx.globalAlpha = turf[i] ? 0.58 : 0.88;
       if (d.type === "grass") {
-        ctx.strokeStyle = d.hue % 3 === 0 ? "#c8d98c" : d.hue % 3 === 1 ? "#8eb772" : "#d6d58f";
+        ctx.strokeStyle = d.hue % 3 === 0 ? "#a8b58c" : d.hue % 3 === 1 ? "#8f9f7a" : "#b0b58f";
         ctx.lineWidth = Math.max(0.8, SCALE * 0.055);
         ctx.beginPath();
         ctx.moveTo(x + sway, y); ctx.lineTo(x - sz * 0.22 + sway, y - sz * 0.42);
@@ -17320,8 +17424,8 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
         ctx.moveTo(x + sway, y); ctx.lineTo(x + sz * 0.38 + sway, y - sz * 0.28);
         ctx.stroke();
       } else if (d.type === "flower") {
-        const petals = d.hue === 0 ? "#c7a7ff" : d.hue === 1 ? "#93c8ff" : d.hue === 2 ? "#ffe18a" : d.hue === 3 ? "#fff2e2" : "#f4a9b9";
-        ctx.strokeStyle = "#7da36b";
+        const petals = d.hue === 0 ? "#b7a8c4" : d.hue === 1 ? "#9eb6c4" : d.hue === 2 ? "#c9bd8f" : d.hue === 3 ? "#d8d0c0" : "#c4a3a8";
+        ctx.strokeStyle = "#7f9176";
         ctx.lineWidth = Math.max(0.7, SCALE * 0.04);
         ctx.beginPath(); ctx.moveTo(x + sway, y); ctx.lineTo(x + sway, y - sz * 0.34); ctx.stroke();
         ctx.fillStyle = petals;
@@ -17331,28 +17435,28 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
           ctx.arc(x + sway + Math.cos(ang) * sz * 0.16, y - sz * 0.34 + Math.sin(ang) * sz * 0.16, Math.max(0.65, sz * 0.10), 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = "#ffe9aa";
+        ctx.fillStyle = "#c9b98d";
         ctx.beginPath(); ctx.arc(x + sway, y - sz * 0.34, Math.max(0.6, sz * 0.08), 0, Math.PI * 2); ctx.fill();
       } else if (d.type === "pebble") {
-        ctx.fillStyle = "rgba(48,65,52,.5)";
+        ctx.fillStyle = "rgba(40,50,42,.5)";
         ctx.beginPath(); ctx.ellipse(x + SCALE * 0.11, y + SCALE * 0.10, sz * 0.28, sz * 0.12, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = d.hue % 2 ? "#9eaa8d" : "#b6b49a";
+        ctx.fillStyle = d.hue % 2 ? "#8f9a86" : "#a3a18d";
         ctx.beginPath(); ctx.ellipse(x, y, sz * 0.24, sz * 0.14, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "rgba(245,242,214,.42)";
+        ctx.fillStyle = "rgba(220,215,195,.3)";
         ctx.beginPath(); ctx.ellipse(x - sz * 0.08, y - sz * 0.05, sz * 0.09, sz * 0.05, 0, 0, Math.PI * 2); ctx.fill();
       } else if (d.type === "clover") {
-        ctx.fillStyle = d.hue % 2 ? "#7bb276" : "#9bc07f";
+        ctx.fillStyle = d.hue % 2 ? "#7f9f7e" : "#8fa87e";
         for (let k = 0; k < 3; k++) {
           const ang = k * Math.PI * 2 / 3 + d.phase;
           ctx.beginPath();
           ctx.arc(x + Math.cos(ang) * sz * 0.16, y + Math.sin(ang) * sz * 0.16, sz * 0.18, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = "rgba(231,241,193,.7)";
+        ctx.fillStyle = "rgba(205,215,180,.5)";
         ctx.beginPath(); ctx.arc(x, y, sz * 0.055, 0, Math.PI * 2); ctx.fill();
       } else {
         // Fern fronds: a large, readable forest-floor accent.
-        ctx.strokeStyle = d.hue % 2 ? "#5e9366" : "#7ca66b";
+        ctx.strokeStyle = d.hue % 2 ? "#6f8f72" : "#829b75";
         ctx.lineWidth = Math.max(0.7, SCALE * 0.045);
         for (let k = 0; k < 5; k++) {
           const ang = -Math.PI * 0.5 + (k - 2) * 0.38 + Math.sin(now / 1300 + d.phase) * 0.05;
@@ -17379,8 +17483,8 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       const dc = Math.cos(now / 5100 * m.speed + m.phase * 0.7) * 0.8;
       const x = ((m.c + dc + N) % N + 0.5) * SCALE;
       const y = ((m.r + dr + N) % N + 0.5) * SCALE;
-      const a = 0.10 + 0.12 * (0.5 + 0.5 * Math.sin(now / 1600 * m.speed + m.phase));
-      ctx.fillStyle = m.color === 0 ? "rgba(255,224,154," + a + ")" : "rgba(161,244,195," + a + ")";
+      const a = 0.06 + 0.08 * (0.5 + 0.5 * Math.sin(now / 1600 * m.speed + m.phase));
+      ctx.fillStyle = m.color === 0 ? "rgba(210,190,150," + a + ")" : "rgba(150,190,165," + a + ")";
       ctx.beginPath();
       ctx.arc(x, y, SCALE * 0.075 * m.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -17401,11 +17505,11 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
         if (!roadAt(i) || turf[i] !== nest.f + 1) continue;
         const variation = hash2(r, c, (CFG.SEED ^ 0x73a1) >>> 0);
         ctx.fillStyle = nest.f === 0
-          ? "rgba(" + Math.round(104 + variation * 18) + "," + Math.round(88 + variation * 12) + ",57,.34)"
-          : "rgba(" + Math.round(124 + variation * 16) + "," + Math.round(78 + variation * 10) + ",51,.34)";
+          ? "rgba(" + Math.round(90 + variation * 12) + "," + Math.round(82 + variation * 8) + ",66,.28)"
+          : "rgba(" + Math.round(104 + variation * 10) + "," + Math.round(80 + variation * 8) + ",64,.28)";
         ctx.fillRect(c * SCALE, r * SCALE, SCALE, SCALE);
         if (variation > 0.70) {
-          ctx.fillStyle = "rgba(255,231,178,.10)";
+          ctx.fillStyle = "rgba(205,190,150,.06)";
           ctx.fillRect(c * SCALE + SCALE * 0.25, r * SCALE + SCALE * 0.20, SCALE * 0.28, SCALE * 0.18);
         }
       }
@@ -17727,7 +17831,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
           else if (ty === T_DEAD) { counts[0].dead++; col = C_A_DEAD; }
           else if (ty === T_FORT) {
             counts[0].fort++;
-            col = doorFlag[i] ? [92, 138, 96] : C_A_FORT;
+            col = doorFlag[i] ? [92, 118, 102] : C_A_FORT;
             fortPts.push({ i, f });
           }
           else if (ty === T_NEST) { counts[0].nest++; col = C_A_NEST; nestPts.push({ i, f }); }
@@ -17738,7 +17842,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
           else if (ty === T_DEAD) { counts[1].dead++; col = C_B_DEAD; }
           else if (ty === T_FORT) {
             counts[1].fort++;
-            col = doorFlag[i] ? [176, 118, 72] : C_B_FORT;
+            col = doorFlag[i] ? [142, 108, 86] : C_B_FORT;
             fortPts.push({ i, f });
           }
           else if (ty === T_NEST) { counts[1].nest++; col = C_B_NEST; nestPts.push({ i, f }); }
@@ -18170,8 +18274,8 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       const f = facOf(v), order = Math.min(3, branchOrder[i]);
       const energy = Math.max(0.35, Math.min(1, factionSap(f, r, c) / 90));
       const palette = f === 0
-        ? [[63, 138, 94], [82, 166, 112], [104, 190, 130], [134, 215, 151]]
-        : [[144, 70, 46], [172, 86, 57], [200, 104, 70], [226, 130, 86]];
+        ? [[78, 106, 90], [86, 116, 98], [96, 126, 106], [106, 138, 116]]
+        : [[112, 84, 70], [122, 92, 76], [134, 100, 82], [146, 108, 88]];
       const col = palette[order];
       const x = (c + 0.5) * SCALE, y = (r + 0.5) * SCALE;
       const size = SCALE * (0.62 - order * 0.050);
@@ -18179,7 +18283,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       if (c + 1 < N) {
         const j = i + 1, jv = cellAt(j);
         if (jv && facOf(jv) === f && typeOf(jv) === T_BRANCH) {
-          ctx.strokeStyle = f === 0 ? "rgba(44,94,69,.88)" : "rgba(106,54,38,.88)";
+          ctx.strokeStyle = f === 0 ? "rgba(66,88,74,.8)" : "rgba(104,78,64,.8)";
           ctx.lineWidth = Math.max(1.4, SCALE * (0.27 - order * 0.04));
           ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + SCALE, y); ctx.stroke();
         }
@@ -18187,7 +18291,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       if (r + 1 < N) {
         const j = i + N, jv = cellAt(j);
         if (jv && facOf(jv) === f && typeOf(jv) === T_BRANCH) {
-          ctx.strokeStyle = f === 0 ? "rgba(44,94,69,.88)" : "rgba(106,54,38,.88)";
+          ctx.strokeStyle = f === 0 ? "rgba(66,88,74,.8)" : "rgba(104,78,64,.8)";
           ctx.lineWidth = Math.max(1.4, SCALE * (0.27 - order * 0.04));
           ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + SCALE); ctx.stroke();
         }
@@ -18201,7 +18305,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       if (ctx.roundRect) ctx.roundRect(x - size / 2, y - size / 2, size, size, size * 0.28);
       else ctx.rect(x - size / 2, y - size / 2, size, size);
       ctx.fill();
-      ctx.fillStyle = "rgba(255,247,211,.13)";
+      ctx.fillStyle = "rgba(225,218,190,.08)";
       ctx.fillRect(x - size * 0.34, y - size * 0.36, size * 0.52, Math.max(0.7, size * 0.11));
     }
     for (const lp of leafPts) {
@@ -18245,7 +18349,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
         ctx.beginPath();
         ctx.ellipse(0, 0, rad * 0.84, rad * 1.02, 0, 0, Math.PI * 2);
       };
-      ctx.fillStyle = f === 0 ? "rgba(18,66,45,.14)" : "rgba(92,42,29,.14)";
+      ctx.fillStyle = f === 0 ? "rgba(40,50,40,.10)" : "rgba(70,52,40,.10)";
       ctx.beginPath(); ctx.ellipse(-rad * 0.32, rad * 0.10, rad * 1.28, rad * 0.76, -0.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(7,28,23,.22)";
       ctx.save(); ctx.translate(rad * 0.22, rad * 0.30); leafPath(); ctx.fill(); ctx.restore();
