@@ -234,6 +234,7 @@ CityCouncil 处理：
 - `guardTarget(f)`：attack 系数 0.58、guerrilla 0.68、balanced 1、defend 1.28；防御子脑可以强制拉高（exposed/critical/core warning/signals high）。最低守卫 = 兵营驻军容量的一半 + 核心/重炮上限 + 2，保证 attack 不会清空关键岗位。`engineerTarget(f)`：attack/guerrilla 降低、defend 提高；维修积压（economy/defense repair backlog 或 repairPressure）会覆盖压低并增加目标。
 - `chooseRole(f, nest)` 不再按固定最低编制或分支顺序返回；它按各 role 的 quota 缺口乘以局部权重（局部敌情、附近堡垒、损坏结构、计划需求、驻军/巡逻请求、维修压力）选择。局部权重只改变“先补哪一个缺口”，不取消 quota。
 - 防御预算按战线：`dispatchAttackSignals` 先按 9×9 扇区的 `attackSignalFrontKey` 分组并把 `defenseGoal` 拆给各战线，再按 `attackSignalWeight`（核心/工厂/工事/士兵、HP 比例、累计伤害、攻击者数和 sourceIds、未满足缺口）拆到单信号；`b.defenseAllocation`、`s.frontKey/defenseWeight/frontBudget/defenseQuota` 可审计。仍是 FrontBrain 的统一派兵与总预算；frontPools 提供扇区 roster/commander 元数据、defenseBudget/defenseWeight 与 productionBudget，活跃 front 已有局部 DEFEND 命令根，但还不是每战线独立建设预算。
+- 驻军休息点：守卫在 `garrisonDutyPoint(a)` 返回 null 时先分辨“已在岗位休息”还是“岗位结构死亡/失效”，只有后者才回退 `patrolNear(homeNest)`；此前所有 null 都回退 home，导致守卫在岗位/家两个 restSpot 之间反复切换形成开场抖动；
 - 驻军召回：`updateFrontBrains` 对普通 attack 只从 patrolDuty + 非关键 garrison 中按 `guardDutyRecallFraction` 选一部分；`cannon`/`barracks` 驻军受保护；defense 的 exposed/core critical 直接返回 0，thin/warning/signals high 会降低比例。`a.frontRecall` 让这些步兵在移动侧改用 battleGoal；`patrolAdvisor` 和 garrison 分配会扣除/跳过 frontRecall 步兵，避免刚召回又被重新驻防。major/desperation 保留全部释放。
 - 多源剩余生产：所有 quota 满足后，attack/balanced/guerrilla 的剩余兵尝试 raider，defend 尝试 guard；停战期剩余兵尝试 raider 并被 `spawnAnimal` 的停战规则拒绝，避免把所有剩余出生都变成 guard。
 
