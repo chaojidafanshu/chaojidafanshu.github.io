@@ -18867,15 +18867,17 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
     const row = document.querySelector(".row");
     const btnPlay = document.getElementById("btnPlay");
     const btnReset = document.getElementById("btnReset");
+    const btnReseed = document.getElementById("btnReseed");
     const speed = document.getElementById("speed");
     const speedLabel = speed ? speed.closest("label") : null;
     if (battle) {
       if (btnPlay) battle.insertBefore(btnPlay, btnHelp);
       if (btnReset) battle.insertBefore(btnReset, btnHelp);
+      if (btnReseed) battle.insertBefore(btnReseed, btnHelp);
       if (speedLabel) battle.insertBefore(speedLabel, btnHelp);
     }
     if (helpDebug) {
-      for (const id of ["statO2", "statSeed"]) {
+      for (const id of ["statO2"]) {
         const el = document.getElementById(id);
         const stat = el ? el.closest(".stat") : null;
         if (stat) helpDebug.appendChild(stat);
@@ -18891,7 +18893,7 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
       }
       const debugActions = document.createElement("div");
       debugActions.className = "row";
-      for (const id of ["btnAllRoleBattle", "btnStep", "btnReseed", "btnAnimalA", "btnAnimalB"]) {
+      for (const id of ["btnAllRoleBattle", "btnStep", "btnAnimalA", "btnAnimalB"]) {
         const el = document.getElementById(id);
         if (el) debugActions.appendChild(el);
       }
@@ -18904,7 +18906,6 @@ body:not(.ui-ready) .stat:has(#statSeed){display:none}
     const stats = document.querySelector(".stats.three");
     if (stats) {
       stats.classList.remove("three");
-      stats.classList.add("one");
     }
     if (row) row.remove();
     for (const card of document.querySelectorAll(".faction")) {
