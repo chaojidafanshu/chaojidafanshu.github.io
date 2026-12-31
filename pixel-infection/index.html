@@ -411,7 +411,8 @@ body:not(.ui-ready) label:has(#showO2),
 body:not(.ui-ready) label:has(#showAir),
 body:not(.ui-ready) label:has(#airOpacity),
 body:not(.ui-ready) .stat:has(#statO2),
-body:not(.ui-ready) .stat:has(#statSeed){display:none}
+body:not(.ui-ready) .stat:has(#statSeed),
+body:not(.ui-ready) .faction{display:none}
 
 /* 低饱和暮色林地：暖灰 + 苔绿 + 陶土，减少荧光和发光。 */
 :root{
@@ -516,6 +517,22 @@ details.note summary{color:#d9e2d4}
 .speed-label{color:var(--muted)}
 label{color:#b2bcb0}
 .modal-body .legend{color:var(--muted)}
+
+/* 双方战况分列地图左右；全局轮次/日志移到地图下方。 */
+main{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;grid-template-rows:auto auto;gap:22px;align-items:start}
+.side-column{min-width:0;display:flex;flex-direction:column;gap:22px}
+.side-left{grid-column:1;grid-row:1 / span 2}
+.side-right{grid-column:3;grid-row:1 / span 2}
+main > .stage{grid-column:2;grid-row:1}
+main > .panel{grid-column:2;grid-row:2;width:auto}
+.side-column .faction{margin-bottom:0}
+@media (max-width:1050px){
+  main{grid-template-columns:1fr;grid-template-rows:auto auto auto auto}
+  .side-left{grid-column:1;grid-row:1}
+  main > .stage{grid-column:1;grid-row:2}
+  .side-right{grid-column:1;grid-row:3}
+  main > .panel{grid-column:1;grid-row:4}
+}
 </style>
 </head>
 <body>
@@ -530,6 +547,7 @@ label{color:#b2bcb0}
   </header>
 
   <main>
+    <aside class="side-column side-left" id="sideLeft" aria-label="青栎战况"></aside>
     <section class="stage">
       <div class="battle-controls" id="battleControls">
         <button id="btnStartBattle" class="primary">开始交战</button>
@@ -584,7 +602,7 @@ label{color:#b2bcb0}
     </section>
 
     <aside class="panel">
-      <div class="panel-head"><b>战况</b><span>QUERCUS vs ACER</span></div>
+      <div class="panel-head"><b>全局</b><span>QUERCUS vs ACER</span></div>
       <div class="stats three">
         <div class="stat"><small>轮次 t</small><b id="statRound">0</b></div>
         <div class="stat"><small>氧平均</small><b id="statO2">0.45</b></div>
@@ -808,6 +826,7 @@ label{color:#b2bcb0}
         <b>当前缺口</b>：第一版 frontPools 已分配扇区征兵、commander 元数据、defenseBudget 与 productionBudget（战斗生产预算，耗尽后拒绝战斗生产），活跃 front 已有局部 DEFEND 命令根，但还没有每战线独立建设预算；按战线的严格防御预算分配仍未完成；手动门已实现（己方普通墙转门，己方通行/敌方阻挡）；命令树已有 STRATEGIC/OPERATIONAL/TACTICAL 父子层级，城市有 BUILD root，战斗计划有 STRATEGIC ATTACK root + 每轴 TACTICAL ATTACK 子命令，squad axes 读取命令目标；核心紧急时有 STRATEGIC DEFEND root + TACTICAL RETREAT 子命令；班组过半低血时有 STRATEGIC REGROUP + TACTICAL REGROUP；手动拆除/复建已实现；这些是当前 v1 的明确边界。
       </details>
     </aside>
+    <aside class="side-column side-right" id="sideRight" aria-label="赤枫战况"></aside>
   </main>
 </div>
 
@@ -18963,6 +18982,12 @@ label{color:#b2bcb0}
     render();
   }
   function setupCleanUi() {
+    const sideLeft = document.getElementById("sideLeft");
+    const sideRight = document.getElementById("sideRight");
+    const factionA = document.querySelector(".faction-a");
+    const factionB = document.querySelector(".faction-b");
+    if (sideLeft && factionA) sideLeft.appendChild(factionA);
+    if (sideRight && factionB) sideRight.appendChild(factionB);
     const battle = document.getElementById("battleControls");
     const btnHelp = document.getElementById("btnHelp");
     const helpRules = document.getElementById("helpRules");
