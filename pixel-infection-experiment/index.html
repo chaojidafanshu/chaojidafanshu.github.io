@@ -818,7 +818,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         <b>攻击信号与反馈</b>：受击目标生成 AttackSignal 进入 CityBrain/TreeBrain；sourceIds 追踪远程攻击者，FrontBrain dispatchAttackSignals 先按 9×9 扇区战线权重拆分 defenseGoal，再按目标类型/HP/伤害/攻击者/缺口拆分到单信号，派最近单位并保留防御预备队：普通结构 45% 战斗单位、核心/工厂或 HP≤40% 结构 70%，且多信号合计受 defenseGoal 总预算限制；major 或实力轴 losing 的 desperate 状态会释放驻军/巡逻进入进攻 squad，正常条件下驻军仍留守。重炮会攻击敌方重炮、核心、工厂和结构，重炮之间可以互相命中并扣结构 HP；射程内存在敌方重炮时优先反炮兵。士兵 HP 只来自可见战斗、结构/炮火和明确效果；不再有攻击自伤、离境扣血或 1000 tick 寿终。信号到期或目标存亡时生成 DefenseReport；major-offensive 结束生成 OffensiveResult；失败目标会降低后续目标评分。结构受损进入 repair job，修好后报告恢复。<br>
         <b>战役与攻击波</b>：strategy 由 power/threat/损坏/结构信号/major 连续评分选择 balanced/attack/defend/guerrilla；GrandBrain 在实力轴为 losing/behind 且核心无直接威胁时强制 guerrilla 并释放建设保留/驻军；非常劣势时城市普通建设预算降到15%，兵力和新核心优先于城市扩张；核心被直接攻击时优先 defend。占领：地面战斗兵站在敌人所有且为空、无敌军近邻的领土格上，连续 24 tick 后该格归己方；结构/植物格不参与；领土改变后 CityBrain 可在新己方格选址建设。FrontBrain 可在 own/neutral 空位建临时野战掩体（2×2，2 energy，14 HP，1200 tick，半径5减伤35%）和野战兵营（2×2，4 energy，18 HP，1800 tick，半径5回复）；掩体/野战兵营以实际班组质心选址，士兵受击/低血可提出设施提案；当前实验性移除每方数量上限与每次2个上限，只保留 energy、2×2 空位、班组/提案和生命周期约束，建造时中立格归己，不进入 CityBrain plan、不新建城市。远程单位（射手/爆破射手）在同等距离会优先选择未被掩体保护的敌方士兵；命中会压制目标（`suppressedUntil`），被压制单位伤害 -1（最低 1），掩体内压制时间 ×0.6。掩体在半径外会遮挡攻击线：目标选择优先有效视线，被遮挡的射击只施加压制、不造成伤害。同时位于掩体和野战兵营范围内的单位获得 1.45× 治疗，掩体与兵营开始形成配套。实验同时移除储能池与工事的固定数量上限，只保留 energy、占地/空位与结构成本约束。战略目标不只核心：核心价值最高，其次工厂，再看作为工具的结构；主核全灭后工厂仍是目标。ThinkTank 存在时三轴是其主目标/第二弱点/敌核，并实际分配给三个 squad；只有 major 才三轴同核。无 ThinkTank 计划时回退为普通目标 + breach/gate 分散轴。攻击波不再单刷突击兵：按 total/assault/raid/offense/counter/major 标签生成混编角色包（突击兵、攻坚兵、爆破兵、射手、爆破射手）；目标为工事/结构时前置 siege+bomber，目标为工厂时前置 spitter+heavy；wave 可超出 standing cap，但受 waveCap 与资源限制；wavePerNest=max(2,ceil(waveCap/工厂数))，单城单工厂也能出完整混编波；GROWTH_SCALE=2 下 NEST_BROOD_RATE=0.06、WAVE_MAX=16；同 squad 内有 2 种以上战斗职业时基础攻击/攻坚兵/射手/爆破射手伤害 +1；出厂通知会列出本次角色组合。<br>
         <b>开局停战</b>：3000 tick 不可交战；士兵攻击、炮台、攻坚兵、射手、爆破射手、爆破兵和敌方领土化停火；根/孢子只能向己方/中立格扩张，建设、energy 生产继续。实验场与全工种战斗豁免停战。<br>
-        <b>实验版进攻</b>：进攻/游击不再把三队都压在同一目标；主队打薄弱目标，一队佯攻敌方高价值/高防目标吸走守军，另一队走偏离直路的侧翼 via 去拆低防经济或炮塔。目标评分会按 9×9 扇区的敌方战斗力/结构密度惩罚防守，不再只看最近距离。<br>
+        <b>实验版进攻</b>：进攻/游击不再把三队都压在同一目标；主队打薄弱目标，一队佯攻敌方高价值/高防目标吸走守军，另一队走偏离直路的侧翼 via 去拆低防经济或炮塔。目标评分会按 9×9 扇区的敌方战斗力/结构密度惩罚防守，不再只看最近距离；三队按 squad 分路，激进计划下不会被生产 frontSector 吸到同一目标。<br>
         <b>氧气与视野</b>：物质总量上限/守恒账已删除，土壤不再阻止根系、建筑、士兵或孢子；氧气仍是独立气体场。滚轮/按钮缩放 1~6 倍，拖动平移；悬停格显示类型、HP、枝级、O₂、根深与领土。“复位”回全图。速度滑块除请求值外，还显示约 1 秒窗口的实际 tick/s。<br>
         <b>开局起点</b>：手动模式下双方 Y 可分别设置；默认前后距离约 40–50 格并保持列的左右镜像。<br>
         <b>胜利解禁</b>：一方的全部活体（核、枝、叶、工厂、士兵、孢子）归零才算灭绝；静态结构不计为活着。最后一批核失去后树体分批枯倒、脱落、进入凋落物；剩余孢子失去萌发资格。胜利后不再播放重炮庆祝：胜者城市进入“全城解禁”，不再受能源、领土、道路和建设半径限制，根系/领土与兵营、住房、工坊、能量站、弩塔持续疯狂扩张；败者城市冻结。手动增援与工事仍被拒绝。<br>
@@ -1261,6 +1261,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         r: target.r, c: target.c, layer: target.layer == null ? LAYER_GROUND : target.layer,
         kind: target.kind || null, squad: target.squad == null ? null : target.squad,
         sector: target.sector == null ? null : target.sector,
+        via: target.via ? { r: target.via.r, c: target.via.c } : null,
       } : null,
       priority: o.priority == null ? 0 : o.priority,
       parentId: parent ? parent.id : null,
@@ -5660,6 +5661,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     const b = brains[f];
     if (!b || b.core < 0) return null;
     const prev = b.battle;
+    let aggressivePlan = false;
     let target = pickWarTarget(f);
     if (!target) return null;
     if (b.majorOffensive && t < b.majorOffensive.until) {
@@ -5730,6 +5732,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       const raid = pickRaidTarget(f, target);
       const feint = pickFeintTarget(f, target, raid);
       if (raid && feint) {
+        aggressivePlan = true;
         axes = [
           { r: target.r, c: target.c, kind: target.kind || "core" },
           { r: feint.r, c: feint.c, kind: feint.kind || "feint", via: flankPointFor(f, feint) },
@@ -5743,7 +5746,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       axes = [0, 1, 2].map(() => ({ r: target.r, c: target.c, kind: "core" }));
     }
     const plan = { target, axes, squads: 3, at: t, targetHp: hp[target.i], targetAt, stalled,
-      thinkTank: b.thinkTankPlan || null };
+      aggressive: aggressivePlan, thinkTank: b.thinkTankPlan || null };
     ensureBattleCommands(f, plan);
     ensureRetreatCommands(f);
     ensureRegroupCommands(f);
@@ -5836,8 +5839,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   }
   function battleAxisFor(a) {
     const b = brains[a.faction];
+    const aggressivePlan = !!(b && b.battle && b.battle.aggressive);
     if (b && b.battleCommands && b.battleCommands.length) {
-      if (a.frontSector != null) {
+      if (!aggressivePlan && a.frontSector != null) {
         const frontCmd = b.battleCommands.find(c => c.target
           && horizonSectorOf(c.target.r, c.target.c) === a.frontSector);
         if (frontCmd) return withFlankVia(a, frontCmd.target);
@@ -5848,7 +5852,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       const cmd = b.battleCommands[idx];
       if (cmd && cmd.target) return withFlankVia(a, cmd.target);
     }
-    if (a.frontSector != null) {
+    if (!aggressivePlan && a.frontSector != null) {
       const local = frontCommandFor(a.faction, a.frontSector);
       if (local) return withFlankVia(a, local);
     }
@@ -8130,8 +8134,18 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       const id = ++animalSeq;
       if (frontPool && isCombatRole(role)) frontPool.productionBudget.spent += birthCost;
       const frontSector = productionSector != null ? productionSector : assignFrontSector(f, role);
+      const aggressiveBirth = !!(brains[f] && brains[f].battle && brains[f].battle.aggressive);
+      let squad = forcedSquad;
+      if (squad == null) {
+        if (aggressiveBirth) {
+          const m = id % 5;
+          squad = m < 3 ? 0 : m === 3 ? 1 : 2;
+        } else {
+          squad = id % 3;
+        }
+      }
       animals.push({
-        id, squad: forcedSquad == null ? id % 3 : forcedSquad, frontSector,
+        id, squad, frontSector,
         faction: f, home: nest.id, r: spot.r, c: spot.c, role, layer: LAYER_GROUND, task: null, buildJob: null, repairJob: null,
         ai: newUnitAI(role),
         moveFromR: spot.r, moveFromC: spot.c, moveAt: t, restSpot: null, restUntil: 0, restStage: null, resting: false, frontRecall: false,
@@ -17063,6 +17077,17 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         const p = buildBattlePlan(f);
         return p ? { target: p.target, axes: p.axes } : null;
       }),
+      getAggressiveAxisProbe: () => {
+        const out = [];
+        for (const f of [0, 1]) {
+          const p = buildBattlePlan(f);
+          if (p) brains[f].battle = p;
+          for (const squad of [0, 1, 2]) {
+            out.push({ f, squad, aggressive: !!(p && p.aggressive), axis: battleAxisFor({ faction: f, squad, id: 9000 + squad, frontSector: 0, r: 0, c: 0 }) });
+          }
+        }
+        return out;
+      },
       getMorphGenes: () => morphGenes,
       getReproGenes: () => reproGenes,
       getMorphForm: () => [morphForm(0), morphForm(1)],
@@ -17109,7 +17134,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         history: (t.history || []).slice(-6),
       }) : null),
       getBrains: () => brains.map(b => ({ online: b.online, core: b.core, dir: b.dir.slice(), planComplete: b.planComplete, reserve: b.reserve, reserveReleased: b.reserveReleased, localReady: b.localReady, posture: b.posture, autoWalls: b.autoWalls, lastWave: b.lastWave || null, corePlan: b.corePlan || null, lastCoreDecision: b.lastCoreDecision || null, reinforceCalls: b.reinforceCalls || 0, lastReinforceCall: b.lastReinforceCall || null, actionFeedback: (b.actionFeedback || []).slice(-8), lastFieldAttempt: b.lastFieldAttempt || null, field: b.fieldBoard ? b.fieldBoard.summary : null, fieldVoice: b.fieldVoice ? b.fieldVoice.summary : null, lastSporePick: b.lastSporePick || null, defenseAllocation: b.defenseAllocation || null, cannonQueue: b.cannonQueueSummary || null })),
-      getBattlePlans: () => brains.map(b => b.battle ? ({ target: b.battle.target, targetHp: b.battle.targetHp, targetAt: b.battle.targetAt, stalled: b.battle.stalled, axes: b.battle.axes.map(a => ({ r: a.r, c: a.c, kind: a.kind })), squads: b.battle.squads, at: b.battle.at }) : null),
+      getBattlePlans: () => brains.map(b => b.battle ? ({ target: b.battle.target, targetHp: b.battle.targetHp, targetAt: b.battle.targetAt, stalled: b.battle.stalled, axes: b.battle.axes.map(a => ({ r: a.r, c: a.c, kind: a.kind })), squads: b.battle.squads, at: b.battle.at, aggressive: !!b.battle.aggressive }) : null),
       getFrontBrains: () => brains.map(b => b.front ? ({
         target: b.front.target, at: b.front.at, revision: b.front.revision,
         squads: b.front.squads.map(s => ({ id: s.id, axis: s.axis, members: s.members.slice(), board: s.board })),

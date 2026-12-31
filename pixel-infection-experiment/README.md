@@ -11,7 +11,7 @@ V3 是“像素传染”的当前实现。它是一个单文件 Canvas/JS 模拟
 - 起点：随机/手动都允许双方 Y 不同；列仍左右镜像；手动双方 Y 可编辑。
 - 兵种：基础 HP `[7,10,6,1,1,11,2,6,12]`；近战伤害 `[2,3,2,1,1,3,1,2,4]`；移动间隔 `[4,2,3,5,4,6,4,5,7]` tick/步；攻坚/射手/爆破射手伤害也上调。
 - 外观：9 个兵种有不同体型、头饰、背包装备和武器轮廓。
-- AI：进攻/游击分主攻/佯攻/突袭；佯攻打高防高价值目标，突袭打低防经济/炮塔；佯攻/突袭先走偏离直路的侧翼 via；目标评分按 9×9 扇区防守密度，不再只看最近距离。
+- AI：进攻/游击分主攻/佯攻/突袭；佯攻打高防高价值目标，突袭打低防经济/炮塔；佯攻/突袭先走偏离直路的侧翼 via；目标评分按 9×9 扇区防守密度，不再只看最近距离。三队按 squad 路由（激进时忽略生产 frontSector），不会全部被吸到同一目标。
 
 ## 运行
 
@@ -458,7 +458,7 @@ cost: 50
 ### 战役与移动
 
 - `strategy` 不再强制 balanced：`strategyChoice` 从 power ratio、core threat、core damage、active structural signals、majorOffensive 计算 balanced/attack/defend/guerrilla 分数，取最高者；
-- 激进实验版：attack/guerrilla 时 battle plan 把三队拆成主攻（薄弱目标）、佯攻（高防高价值，吸守军）、突袭（低防经济/炮塔，走侧翼 via）；balanced 仍用 ThinkTank/breach/gate 轴；majorOffensive 仍为三个 core 轴；
+- 激进实验版：attack/guerrilla 时 battle plan 把三队拆成主攻（薄弱目标）、佯攻（高防高价值，吸守军）、突袭（低防经济/炮塔，走侧翼 via）；三队按 `a.squad` 路由，激进时忽略生产 `frontSector`，避免全部被吸到同一目标；balanced 仍用 ThinkTank/breach/gate 轴；majorOffensive 仍为三个 core 轴；
 - 旧投票菜单已移除；当前使用连续分数，不是固定阈值；
 - 6000 tick 审计：青栎进入过 attack，双方仍存活；大多数时刻仍 balanced，不是每 tick 乱切。
 - `buildBattlePlan` 生成三轴；均势计划为 ThinkTank/目标轴 + breach/gate 分散轴；激进实验版的进攻/游击为主攻 + 佯攻 + 突袭（带侧翼 via）；大进攻为三轴 core 集中。

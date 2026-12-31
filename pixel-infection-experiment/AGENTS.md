@@ -87,7 +87,7 @@
 - 战略目标：`pickWarTarget` 扫描敌方 core/nest/T_FORT；core 价值最高、nest 次之，结构按辅助价值参与；onlyCore 用于 major-offensive；主核全灭后 nest 仍可作为目标；
 - 大型进攻：`resolveMajorOffensive` → `lastOffensiveResult` → 目标评分；
 - strategy 由 strategyChoice 连续评分选择 balanced/attack/defend/guerrilla；GrandBrain 在实力轴为 losing/behind 且核心无直接威胁时强制 guerrilla（desperation），核心受直接攻击时优先 defend；guerrilla 会生产 raider/bomber/spitter 并释放建设保留和驻军。
-- 实验版激进：`ROLE_HP=[7,10,6,1,1,11,2,6,12]`、`ROLE_MELEE_DAMAGE=[2,3,2,1,1,3,1,2,4]`、`ROLE_MOVE_EVERY=[4,2,3,5,4,6,4,5,7]`；9 兵种有不同体型/头饰/装备；进攻/游击 plan 分主攻/佯攻/突袭，佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；攻击波/角色权重更偏 raider/bomber/siege。
+- 实验版激进：`ROLE_HP=[7,10,6,1,1,11,2,6,12]`、`ROLE_MELEE_DAMAGE=[2,3,2,1,1,3,1,2,4]`、`ROLE_MOVE_EVERY=[4,2,3,5,4,6,4,5,7]`；9 兵种有不同体型/头饰/装备；进攻/游击 plan 分主攻/佯攻/突袭，佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；激进计划下 `battleAxisFor` 按 `a.squad` 路由并忽略生产 `frontSector`，`issueCommand` 保留 `via`；攻击波/角色权重更偏 raider/bomber/siege。
 - 当前 9 类角色（含爆破射手）；当前 175 项实验全部应通过。
 
 ## 页面外内容
