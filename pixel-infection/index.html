@@ -379,6 +379,39 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
 .role-controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;padding:0 2px;color:#8fae98;font-size:9px}
 .role-controls button{background:#142018;color:#d8eadc;border:1px solid #2b4132;border-radius:4px;font-size:10px;padding:2px 7px;cursor:pointer}
 .role-controls button:hover{background:#1d3024;border-color:#4b7058}
+.battle-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:0 2px}
+.battle-controls label{flex:1 1 220px;margin:0;min-width:190px;font-size:12px;color:var(--muted)}
+.battle-controls .speed-label{min-width:72px}
+.battle-controls button{white-space:nowrap}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,14,11,.72);z-index:50}
+.modal.open{display:flex}
+.modal-card{width:min(920px,96vw);max-height:86vh;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#173f36,#0f2f2a);border:1px solid #5d816b;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #3b6553;background:rgba(10,30,25,.6)}
+.modal-head b{font-size:15px;letter-spacing:1px;color:#f4eedf}
+.modal-body{padding:14px 16px 18px;overflow:auto}
+.help-section{margin-bottom:16px}
+.help-section:last-child{margin-bottom:0}
+.help-section h3{margin:0 0 8px;font-size:13px;letter-spacing:1px;color:#ffd08a}
+.modal-body .legend{margin-top:0}
+.modal-body details.note{margin-top:0;padding-top:0;border-top:0}
+.faction-detail{margin-top:8px;padding-top:8px;border-top:1px solid #3b6553}
+.faction-detail>summary{cursor:pointer;color:#cfe3d5;font-size:11px;list-style:none}
+.faction-detail>summary::-webkit-details-marker{display:none}
+.faction-detail>summary::before{content:"▸ ";color:#65d9a1}
+.faction-detail[open]>summary::before{content:"▾ "}
+.stats.one{grid-template-columns:1fr}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+body:not(.ui-ready) .row,
+body:not(.ui-ready) .ledger,
+body:not(.ui-ready) .start-row,
+body:not(.ui-ready) details.note,
+body:not(.ui-ready) .legend,
+body:not(.ui-ready) label:has(#speed),
+body:not(.ui-ready) label:has(#showO2),
+body:not(.ui-ready) label:has(#showAir),
+body:not(.ui-ready) label:has(#airOpacity),
+body:not(.ui-ready) .stat:has(#statO2),
+body:not(.ui-ready) .stat:has(#statSeed){display:none}
 </style>
 </head>
 <body>
@@ -387,13 +420,17 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
     <div>
       <span class="eyebrow">PIXEL INFECTION · V3</span>
       <h1>青栎<span class="vs">VS</span>赤枫</h1>
-      <p>180 × 180 环面 · 双树战争 · CityBrain / FrontBrain / TreeBrain · 结构 · energy · 战役</p>
+      <p>180 × 180 环面 · 双树战争</p>
     </div>
     <div class="live"><i></i>实时双树战争</div>
   </header>
 
   <main>
     <section class="stage">
+      <div class="battle-controls" id="battleControls">
+        <button id="btnStartBattle" class="primary">开始交战</button>
+        <button id="btnHelp">游戏说明</button>
+      </div>
       <div class="map-viewport" id="mapViewport">
         <canvas id="terrain" width="1440" height="1440"></canvas>
         <canvas id="minimap" width="180" height="180" title="帝国小地图：点击移动视角"></canvas>
@@ -624,7 +661,7 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
       <div class="log" id="eventLog"></div>
 
       <div class="row">
-        <button id="btnPlay" class="primary">暂停</button>
+        <button id="btnPlay">暂停</button>
         <button id="btnAllRoleBattle" title="重置并让双方各 9 个工种在同一战场自动交战">全工种模拟战斗</button>
         <button id="btnStep">单步</button>
         <button id="btnReset">重置场景</button>
@@ -668,6 +705,29 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
       </details>
     </aside>
   </main>
+</div>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b id="helpTitle">游戏说明</b>
+      <button id="btnCloseHelp">关闭</button>
+    </div>
+    <div class="modal-body" id="helpBody">
+      <section class="help-section">
+        <h3>规则</h3>
+        <div id="helpRules"></div>
+      </section>
+      <section class="help-section">
+        <h3>图例</h3>
+        <div id="helpLegend"></div>
+      </section>
+      <section class="help-section">
+        <h3>起点与调试</h3>
+        <div id="helpDebug"></div>
+      </section>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -18467,6 +18527,7 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
     if (mapTurfB) mapTurfB.textContent = turfB;
     const mapPeace = document.getElementById("mapPeace");
     if (mapPeace) mapPeace.textContent = inPeace() ? ("停战 " + Math.max(0, CFG.PEACE_TICKS - t)) : "交战";
+    refreshStartBtn();
     document.getElementById("statANests").textContent = countNests(0);
     document.getElementById("statBNests").textContent = countNests(1);
     const energyAEl = document.getElementById("statAEnergy"), energyBEl = document.getElementById("statBEnergy");
@@ -18776,7 +18837,86 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
   let renderIntervalMs = 16;
   let speedSampleAt = 0, speedSampleT = 0;
   function refreshPlayBtn() {
-    document.getElementById("btnPlay").textContent = playing ? "暂停" : "开始";
+    document.getElementById("btnPlay").textContent = playing ? "暂停" : "继续";
+  }
+  function refreshStartBtn() {
+    const b = document.getElementById("btnStartBattle");
+    if (!b) return;
+    const war = !inPeace();
+    const label = war ? "交战中" : "开始交战";
+    if (b.textContent !== label) b.textContent = label;
+    if (b.disabled !== war) b.disabled = war;
+  }
+  function startBattle() {
+    if (victoryWinner >= 0) return;
+    peaceWaived = true;
+    t = Math.max(t, CFG.PEACE_TICKS + 1);
+    playing = true;
+    acc = 0;
+    refreshPlayBtn();
+    refreshStartBtn();
+    notify("开始交战", "info", -1);
+    render();
+  }
+  function setupCleanUi() {
+    const battle = document.getElementById("battleControls");
+    const btnHelp = document.getElementById("btnHelp");
+    const helpRules = document.getElementById("helpRules");
+    const helpLegend = document.getElementById("helpLegend");
+    const helpDebug = document.getElementById("helpDebug");
+    const row = document.querySelector(".row");
+    const btnPlay = document.getElementById("btnPlay");
+    const btnReset = document.getElementById("btnReset");
+    const speed = document.getElementById("speed");
+    const speedLabel = speed ? speed.closest("label") : null;
+    if (battle) {
+      if (btnPlay) battle.insertBefore(btnPlay, btnHelp);
+      if (btnReset) battle.insertBefore(btnReset, btnHelp);
+      if (speedLabel) battle.insertBefore(speedLabel, btnHelp);
+    }
+    if (helpDebug) {
+      for (const id of ["statO2", "statSeed"]) {
+        const el = document.getElementById(id);
+        const stat = el ? el.closest(".stat") : null;
+        if (stat) helpDebug.appendChild(stat);
+      }
+      const startRow = document.querySelector(".start-row");
+      if (startRow) helpDebug.appendChild(startRow);
+      const ledger = document.querySelector(".ledger");
+      if (ledger) helpDebug.appendChild(ledger);
+      for (const id of ["showO2", "showAir", "airOpacity"]) {
+        const el = document.getElementById(id);
+        const label = el ? el.closest("label") : null;
+        if (label) helpDebug.appendChild(label);
+      }
+      const debugActions = document.createElement("div");
+      debugActions.className = "row";
+      for (const id of ["btnAllRoleBattle", "btnStep", "btnReseed", "btnAnimalA", "btnAnimalB"]) {
+        const el = document.getElementById(id);
+        if (el) debugActions.appendChild(el);
+      }
+      if (debugActions.children.length) helpDebug.appendChild(debugActions);
+    }
+    const rules = document.querySelector("details.note");
+    if (rules && helpRules) helpRules.appendChild(rules);
+    const legend = document.querySelector(".legend");
+    if (legend && helpLegend) helpLegend.appendChild(legend);
+    const stats = document.querySelector(".stats.three");
+    if (stats) {
+      stats.classList.remove("three");
+      stats.classList.add("one");
+    }
+    if (row) row.remove();
+    for (const card of document.querySelectorAll(".faction")) {
+      const detail = document.createElement("details");
+      detail.className = "faction-detail";
+      const summary = document.createElement("summary");
+      summary.textContent = "详细状态";
+      detail.appendChild(summary);
+      for (const el of card.querySelectorAll(":scope > .role-summary")) detail.appendChild(el);
+      card.appendChild(detail);
+    }
+    document.body.classList.add("ui-ready");
   }
   function refreshSpeedLabel(actual) {
     const el = document.getElementById("speedLabel");
@@ -18821,6 +18961,20 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
     playing = !playing; acc = 0; refreshPlayBtn();
     if (!playing) refreshSpeedLabel(null);
   });
+  document.getElementById("btnStartBattle").addEventListener("click", startBattle);
+  document.getElementById("btnHelp").addEventListener("click", () => {
+    const modal = document.getElementById("helpModal");
+    if (modal) modal.classList.add("open");
+  });
+  const closeHelp = () => {
+    const modal = document.getElementById("helpModal");
+    if (modal) modal.classList.remove("open");
+  };
+  document.getElementById("btnCloseHelp").addEventListener("click", closeHelp);
+  document.getElementById("helpModal").addEventListener("click", (e) => {
+    if (e.target && e.target.id === "helpModal") closeHelp();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(); });
   document.getElementById("btnAllRoleBattle").addEventListener("click", () => {
     startAllRoleBattle();
   });
@@ -18931,6 +19085,8 @@ html{scrollbar-color:#5d8f77 #12332f}/* v2: direct phenotype-policy selectors ar
     }
   }
   syncMirrorControls();
+
+  setupCleanUi();
 
   buildMorphPanels();
   buildReproPanels();
