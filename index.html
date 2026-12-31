@@ -3,521 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>陈宣廷 · 作品集</title>
-  <meta name="description" content="陈宣廷（Xuanting Chen）的作品集：Pixel Infection 单文件浏览器策略游戏、GBU World 3D 校园小组项目，以及我如何完成和检查它们。">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>陈宣廷的个人主页</title>
   <style>
-    :root {
-      --bg: #f7f5ef;
-      --paper: #fffdf8;
-      --ink: #18211c;
-      --muted: #5e6b63;
-      --line: #dcd8cc;
-      --green: #2f6b4f;
-      --green-soft: #e6f0e9;
-      --gold: #9a641d;
-      --gold-soft: #f6ead7;
-      --radius: 22px;
+    * {
+      box-sizing: border-box;
     }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--green);
-      text-underline-offset: 3px;
-    }
-
-    a:hover { color: #1f4c37; }
-
-    img { max-width: 100%; }
-
-    .wrap {
-      width: min(1080px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    .site-header {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      justify-content: center;
+      background: #0a1428;
+      color: #e8f1ff;
+      font-family: Arial, sans-serif;
     }
 
-    .brand {
-      color: var(--ink);
-      text-decoration: none;
-      font-family: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", SimSun, serif;
-      font-weight: 700;
-      font-size: 19px;
-      letter-spacing: 0.01em;
-    }
-
-    .brand span {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 400;
-      margin-left: 6px;
-      white-space: nowrap;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 14px;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    nav a:hover { color: var(--green); }
-
-    .hero {
-      padding: 72px 0 56px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
-    h1, h2, h3 {
-      font-family: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", SimSun, serif;
-      font-weight: 700;
+    main {
+      width: min(90%, 700px);
+      padding: 48px;
+      text-align: center;
+      background: #12243d;
+      border: 1px solid #3d6ea8;
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
     }
 
     h1 {
-      margin: 0 0 22px;
-      font-size: clamp(42px, 7.2vw, 80px);
-      line-height: 1.08;
-      letter-spacing: 0;
+      margin-bottom: 24px;
+      color: #7ec8ff;
+      font-size: 42px;
     }
 
-    .zh {
-      font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
-      font-weight: 600;
+    p {
+      font-size: 18px;
+      line-height: 1.8;
     }
 
-    .lede {
-      margin: 0;
-      max-width: 60ch;
-      font-size: clamp(17px, 2.1vw, 21px);
-      line-height: 1.65;
-      color: #3d4a42;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 9px 17px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--paper);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      border-color: #b9b2a2;
-      color: var(--ink);
-    }
-
-    .button.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #fffdf8;
-    }
-
-    .button.primary:hover {
-      background: #26352d;
-      color: #fffdf8;
-    }
-
-    .button.ghost {
-      background: transparent;
-    }
-
-    .section { padding: 72px 0; }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(30px, 4.2vw, 46px);
-      line-height: 1.15;
-      letter-spacing: 0;
-    }
-
-    .section-intro {
-      margin: 0;
-      max-width: 48ch;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .project {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper);
-    }
-
-    .project-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #0b1714;
-    }
-
-    .project-media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-body {
-      display: flex;
-      flex-direction: column;
-      padding: 30px 32px 32px;
-    }
-
-    .tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
-    }
-
-    .tag {
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: #eef0eb;
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-
-    .tag.personal { background: var(--green-soft); color: var(--green); }
-    .tag.team { background: var(--gold-soft); color: var(--gold); }
-
-    .project h3 {
-      margin: 0;
-      font-size: clamp(28px, 3.4vw, 38px);
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-    }
-
-    .project h3 .zh {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 17px;
-      font-weight: 400;
-      letter-spacing: 0;
-    }
-
-    .project h3 .subtitle {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0;
-    }
-
-    .project-summary {
-      margin: 14px 0 18px;
-      font-size: 15.5px;
-      color: #314037;
-    }
-
-    .facts {
-      display: grid;
-      gap: 12px;
-      margin: 0 0 24px;
-    }
-
-    .facts div {
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .facts dt {
-      margin-bottom: 4px;
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
-    .facts dd {
-      margin: 0;
-      color: #2a352e;
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .team-line {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px;
-      border-top: 1px solid var(--line);
-    }
-
-    .about p {
-      margin: 0 0 14px;
-      color: #314037;
-    }
-
-    .about p:last-child { margin-bottom: 0; }
-
-    .about .note {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .site-footer {
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .site-footer a { color: var(--muted); }
-
-    @media (max-width: 860px) {
-      .projects { grid-template-columns: 1fr; }
-      .project-media { aspect-ratio: 16 / 9; }
-      .about { grid-template-columns: 1fr; gap: 28px; }
-    }
-
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 28px, 1080px); }
-      .hero { padding: 48px 0 40px; }
-      .section { padding: 52px 0; }
-      .project-body { padding: 22px 20px 24px; }
-      .brand span { display: none; }
-      .header-inner { align-items: flex-start; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button { transition: none; }
+    a {
+      color: #ffd166;
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">陈宣廷 <span>Xuanting Chen</span></a>
-      <nav aria-label="主导航">
-        <a href="#projects">项目</a>
-        <a href="#about">关于</a>
-        <a href="https://github.com/chaojidafanshu" target="_blank" rel="noopener">GitHub ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">作品集 · 大湾区大学 · 2026 秋季</p>
-        <h1>我做小而完整的东西。</h1>
-        <p class="lede">你好，我是陈宣廷（Xuanting Chen），大湾区大学的学生。我做小型浏览器项目，并尽量把过程讲清楚：做了什么、贡献了什么、怎么检查的。</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">查看项目</a>
-          <a class="button" href="https://github.com/chaojidafanshu" target="_blank" rel="noopener">GitHub 主页 ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">精选作品</p>
-            <h2>两个项目，从问题到改进。</h2>
-          </div>
-          <p class="section-intro">每个项目都写明问题、我的贡献和下一步；个人项目还列出了检查方式。源码和演示链接放在每张卡片的底部。</p>
-        </div>
-
-        <div class="projects">
-          <article class="project" id="pixel-infection">
-            <div class="project-media">
-              <img src="assets/pixel-infection.webp" alt="Pixel Infection 游戏截图：绿色与金色的策略地图、两个菌群、规则面板、命令树和事件日志。" width="1200" height="958" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="tags">
-                <span class="tag personal">个人项目</span>
-                <span class="tag">浏览器游戏</span>
-                <span class="tag">单文件 HTML</span>
-              </div>
-              <h3>Pixel Infection <span class="zh">像素传染</span></h3>
-              <p class="project-summary">两个菌群靠孢子扩张的紧凑策略游戏。规则是可见的，经济只有一个能量池，页内 17 项自检保证行为可核对。</p>
-              <dl class="facts">
-                <div>
-                  <dt>问题</dt>
-                  <dd>做一个有足够深度、但规则能一次讲清并检查的策略游戏；不让隐藏的模型文本冒充逻辑。</dd>
-                </div>
-                <div>
-                  <dt>我的部分</dt>
-                  <dd>我设计了规则和迭代方向，检查了 AI 辅助生成的代码，并把最终版收进一个文件。核心想法是：核心永固、只能靠孢子扩张、唯一能量经济、四脑只做审计层，以及地力、踩踏、地形、威胁四种场。</dd>
-                </div>
-                <div>
-                  <dt>怎么检查</dt>
-                  <dd>不用服务器，直接打开 <code>index.html</code>；点“自检”看 17/17；用 ×30 和 ×60 跑；读事件日志、命令树和规则说明；把代码映射和界面对照。</dd>
-                </div>
-                <div>
-                  <dt>下一步</dt>
-                  <dd>更多兵种和建筑、一个引导式的第一局、触控操作、色盲友好的配色，以及可回放的对局导出。</dd>
-                </div>
-              </dl>
-              <div class="links">
-                <a class="button primary" href="https://chaojidafanshu.github.io/pixel-infection/" target="_blank" rel="noopener">在线演示 ↗</a>
-                <a class="button" href="https://github.com/chaojidafanshu/chaojidafanshu.github.io/tree/main/pixel-infection" target="_blank" rel="noopener">源码 ↗</a>
-                <a class="button ghost" href="https://github.com/chaojidafanshu/chaojidafanshu.github.io/blob/main/pixel-infection/README.zh-CN.md" target="_blank" rel="noopener">中文设计说明 ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project" id="gbu-world">
-            <div class="project-media">
-              <img src="assets/gbu-world.webp" alt="GBU World 白天导览：大湾区大学 Dormitory Arcade，宿舍立面使用照片贴图。" width="1200" height="675" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="tags">
-                <span class="tag team">团队项目</span>
-                <span class="tag">3D 网页</span>
-                <span class="tag">共享发布</span>
-              </div>
-              <h3>GBU World <span class="subtitle">白天导览 + 夜间任务</span></h3>
-              <p class="project-summary">一个可以在浏览器里漫游的大湾区大学校园，用实体模型和照片重建。小组共享发布包含白天引导参观、自由行走和一个虚构的夜间任务。</p>
-              <dl class="facts">
-                <div>
-                  <dt>问题</dt>
-                  <dd>让访客能从模型和照片了解校园，同时不发布受保护的 SketchUp 源文件，也不把重建说成官方版本。</dd>
-                </div>
-                <div>
-                  <dt>我的贡献</dt>
-                  <dd>我是这个五人小组的成员，在 GBU World 里参与了图书馆照片的收集。此前在 GBU Campus 练习里，我补了 <code>npm run verify</code> 的说明，指出它在干净检出里为什么会失败（<a href="https://github.com/chaojidafanshu/gbu-campus/pull/1" target="_blank" rel="noopener">PR #1</a>）。团队名单、版本说明和已知限制写在共享 README 里。</dd>
-                </div>
-                <div>
-                  <dt>发布与检查</dt>
-                  <dd>共享 README 写明演示路径：白天导览 → Dormitories → Dorm A 立面测试；夜间任务从导航进入。真实用户测试未完成、无手机布局、低端 WebGL 未测，这些限制也写在 README 里。</dd>
-                </div>
-                <div>
-                  <dt>下一步</dt>
-                  <dd>完成 Dorm A 立面的 A/B/C 对应、进行真实用户测试、补手机布局，并在低端 WebGL 设备上测试。</dd>
-                </div>
-              </dl>
-              <p class="team-line">团队：Vibe Coding Project Group — 余孟哲、陈宣廷、李泽厚、黄肖然、马煜凯。</p>
-              <div class="links">
-                <a class="button primary" href="https://gbu-gec019f.github.io/gbu-world/" target="_blank" rel="noopener">共享发布 ↗</a>
-                <a class="button" href="https://github.com/GBU-GEC019F/gbu-world" target="_blank" rel="noopener">源码 ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="wrap about">
-        <div>
-          <p class="eyebrow">关于</p>
-          <h2>这个页面用来做什么。</h2>
-        </div>
-        <div>
-          <p>我是陈宣廷（Xuanting Chen），大湾区大学的学生。我用这个页面记录完成的项目：做了什么、贡献了什么、怎么检查的，以及下一步会改什么。它是一个持续更新的作品集，不是最终答案。</p>
-          <p>这个站点是静态 GitHub Pages 页面。个人项目的 README 记录了 AI 协助；团队发布列出了小组的致谢。我自己的规则取舍、删减、测试和最终检查由我负责；团队项目的名单与致谢见共享 README。</p>
-          <p class="note">课程：Building Agentic AI Products with Vibe Coding · 2026 秋季。在 <a href="https://github.com/chaojidafanshu" target="_blank" rel="noopener">GitHub</a> 找到我。</p>
-        </div>
-      </div>
-    </section>
+  <main>
+    <h1>你好，我是陈宣廷</h1>
+    <p>欢迎来到我的 GitHub 个人主页。</p>
+    <p>Student ID: 26100016</p>
+    <p>这个网页使用 GitHub Pages 发布。</p>
+    <p>
+      <a href="https://github.com/chaojidafanshu">
+        查看我的 GitHub 主页
+      </a>
+    </p>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© 2026 陈宣廷 · Xuanting Chen</span>
-      <span><a href="https://github.com/chaojidafanshu/chaojidafanshu.github.io" target="_blank" rel="noopener">本页源码 ↗</a> · 使用 GitHub Pages 发布</span>
-    </div>
-  </footer>
 </body>
 </html>
