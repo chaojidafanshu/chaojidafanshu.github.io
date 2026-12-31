@@ -13,8 +13,9 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
+      padding: 40px 0;
       background: #0a1428;
       color: #e8f1ff;
       font-family: Arial, sans-serif;
@@ -36,6 +37,18 @@
       font-size: 42px;
     }
 
+    h2 {
+      margin: 36px 0 12px;
+      color: #7ec8ff;
+      font-size: 24px;
+    }
+
+    h3 {
+      margin: 6px 0 8px;
+      color: #e8f1ff;
+      font-size: 20px;
+    }
+
     p {
       font-size: 18px;
       line-height: 1.8;
@@ -44,6 +57,63 @@
     a {
       color: #ffd166;
     }
+
+    .projects {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .project {
+      margin: 14px 0;
+      padding: 16px 18px;
+      background: #0f1f33;
+      border: 1px solid #234a73;
+      border-radius: 10px;
+    }
+
+    .project .label {
+      margin: 0 0 4px;
+      color: #ffd166;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .project p {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 28px 20px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      .project {
+        padding: 14px;
+      }
+
+      .project p {
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -51,6 +121,31 @@
     <h1>你好，我是陈宣廷</h1>
     <p>欢迎来到我的 GitHub 个人主页。</p>
     <p>Student ID: 26100016</p>
+
+    <h2>项目</h2>
+    <div class="projects">
+      <div class="project">
+        <p class="label">个人项目</p>
+        <h3>像素传染 V3（完整版）</h3>
+        <p>单文件浏览器策略游戏：两棵树在 180×180 环面陆地上生长、争夺领土、生产士兵、修建建筑。页内 175 项实验检查规则。</p>
+        <p>
+          <a href="https://chaojidafanshu.github.io/pixel-infection/">在线演示</a> ·
+          <a href="https://github.com/chaojidafanshu/chaojidafanshu.github.io/tree/main/pixel-infection">源码</a> ·
+          <a href="https://github.com/chaojidafanshu/chaojidafanshu.github.io/blob/main/pixel-infection/README.md">README</a>
+        </p>
+      </div>
+
+      <div class="project">
+        <p class="label">团队项目</p>
+        <h3>GBU World</h3>
+        <p>小组 3D 校园项目：白天导览 + 夜间任务。我在小组里负责图书馆照片收集。</p>
+        <p>
+          <a href="https://gbu-gec019f.github.io/gbu-world/">共享发布</a> ·
+          <a href="https://github.com/GBU-GEC019F/gbu-world">源码</a>
+        </p>
+      </div>
+    </div>
+
     <p>这个网页使用 GitHub Pages 发布。</p>
     <p>
       <a href="https://github.com/chaojidafanshu">
