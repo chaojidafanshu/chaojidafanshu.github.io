@@ -17,7 +17,7 @@
 - 核永久固定，没有移动核、P 核。
 - 开局 3000 tick 停战；实验场/全工种战斗豁免。
 - 实验版：起点列左右镜像，双方 Y 可不同；手动双方 Y 可编辑。原版保持同 y、赤枫 Y 只读。
-- 没有侦察兵、巨型单位、空壳。
+- 没有侦察兵、空壳；冠军是攻坚兵上的强个体特质，不是新兵种；蠢虫是非智慧生物。
 - 建筑不能建在道路格；墙/建筑受 footprint/领土/空位约束。
 - 士兵不能站在地面上任何结构上；唯一例外是己方门（door）允许己方地面单位通过/停留，敌方仍阻挡；自动层不能在有士兵的格子建墙；工程兵自建脚下墙要退到相邻空格。
 - 结构可升级；CityBrain 可自动拆除低价值 house/workshop 做清障 replace；手动拆除已实现（地图悬停后“拆”按钮 / `manual-demolish` action，只允许己方结构）；手动重建已实现（`manual-rebuild` / “复建”按钮，在旧位置重建最近手动拆除的 house/energy/barracks/workshop）；手动门已实现（`manual-door` / “门”按钮，己方普通墙转门，己方地面单位可通行、敌方仍阻挡，1 energy）；炮位是可选，不是强制每局出现。
@@ -68,7 +68,7 @@
 - 炮信息：`cannonSiteOptions`、`cannonReport`、`cannonReports`、`cannonSummary`；
 - energy：GROWTH_SCALE=2；全局 cap 200、初始 40、本地 cap 120+160×能量站×配套倍率+80×储能池、无运输；reserve 是防御/项目目标；CityBudget 不再用全体 defenseNeed 或 deferred cannon 整额锁死 free treasury，defense/cannon 是 next-round claim，成长资金保持可用；项目保存时基准 reserve 作为项目下限；TreeBrain 的 `cannonReserve` 来自 `cannonQueue`（每单7 energy；all→full，major active→1，saving <70%→1，≥70%→0）；任何未满足的结构攻击信号仍给出 ENERGY_CANNON=7 的 defenseNeed 指标；saving major 另获核心代谢新收入的 50% 专款；
 - 能量账本：`energyLedger` 记录 income（regen/station/refund）与按 reason 分类的 spent；`recentIncome/recentSpent/recentNet` 每 tick ×0.98，`energyConstructionStress` 将近期赤字转为 0~0.5 普通建设折扣并降低 `cityBudget.share`；防御/cannon/project 不挤占；`city.audit.constructionStress` 可审计；
-- 精锐：同一 9 工种上的高能量特质，不是新兵种；额外 0.6 energy，+2 HP/+1 伤害，金环；只在 major 或实力轴 winning/advantage + attack 时训练；劣势方不买精锐。
+- 精锐：同一 9 工种上的高能量特质，不是新兵种；额外 0.6 energy，+4 HP/+2 伤害，金环，实验版出现率20%；只在 major 或实力轴 winning/advantage + attack 时训练；劣势方不买精锐。冠军是攻坚兵上的强个体特质（+40 HP/+5 伤害/更大/金冠），每方2名，900 tick 补员。
 - 紧急新核心/兵力：behind/losing 且核心少于敌方+2 时，corePlacementPlan.desired 提高、support/暴露门槛放宽、孢子搜索半径扩大、孢子萌发加速；城市普通建设预算降到15%，chooseRole 优先警卫/射/突/爆并压低工程兵计划生产；核心/兵力优先于城市扩张。
 - 孢子落点大脑：`sporeSpot` 读取 TreeBrain `corePlacementPlan` 的 mode/emergency/target，对候选按己方领土、核心密度、支援设施、敌压、目标方向和 immediate core/turret 可行性打分；敌方领土、道路、动物占位、既有孢子/占用格拒绝；`brains[f].lastSporePick` 记录 mode/far/origin/chosen/candidates/score/target，`getSporePlacement()` 可审计；`sporeCells` 是 spores 的归属格 Set，随 add/remove/reset 维护，避免每候选扫描全部孢子。
 - 种子质量：`plantQualityPick` 丢弃开放度最低候选后在优质候选中加权随机；`qualityRolePick` 只从仍有编制缺口的兵种中抽取；新增 `seed-quality`。
@@ -83,12 +83,12 @@
 - 性能：`cityEnergyCapFor` 与城市储能数量按 tick 缓存，结构建/毁时失效；`wrapR/wrapC` 使用 `Int16Array` 查表（-2N..3N，越界回退 modulo）；`cellAt` 读取单一 `cellGrid`（setCell 同步、reset 清空）替代 air/ground 双读；后续同状态 500 tick 基准约从 1.73–1.77s 降至 1.15–1.24s；速度标签显示约 1 秒窗口的实际 tick/s；
 - 待命：无任务士兵到达休息点后保持原位置（不再每 IDLE_REST_TICKS 自动换点）；`quietSpot` 避开其他士兵当前位置和已占用的 restSpot，避免多人叠格抖动；restSpot 的 `centerKey` 绑定所属工厂/岗位，驻军或主核绑定变化时会丢弃旧点并重新选点；
 - 攻击信号：target → AttackSignal → FrontBrain dispatch → resolveAttackSignal → `lastDefenseReports`；
-- 攻击波：`ATTACK_ROLE_PACKAGES` 按 label 生成混编角色包；目标 fort/结构前置 siege/bomber，nest 前置 spitter/heavy；wave 允许超出 standing cap，受 waveCap 与资源限制；`wavePerNest=max(2,ceil(waveCap/nestCount))`，单工厂也能出完整波；`lastWave` 记录 roles；squad 内 ≥2 种战斗职业时基础/攻坚兵/射手/爆破射手伤害 +1（`squadHasMixedRoles`，tick 缓存）；`NEST_BROOD_RATE=0.03*GROWTH_SCALE=0.06` 继续作为 brood 积累率；每工厂实际出生硬上限由 `NEST_SPAWN_INTERVAL=15` 控制；多工厂各自独立冷却并按工厂数叠加生产上限；
+- 攻击波：`ATTACK_ROLE_PACKAGES` 按 label 生成混编角色包；目标 fort/结构前置 siege/bomber，nest 前置 spitter/heavy；wave 允许超出 standing cap，受 waveCap 与资源限制；`wavePerNest=max(2,ceil(waveCap/nestCount))`，单工厂也能出完整波；`lastWave` 记录 roles；squad 内 ≥2 种战斗职业时基础/攻坚兵/射手/爆破射手伤害 +1（`squadHasMixedRoles`，tick 缓存）；`NEST_BROOD_RATE=0.02*GROWTH_SCALE=0.04` 继续作为 brood 积累率；每工厂实际出生硬上限由 `NEST_SPAWN_INTERVAL=30` 控制；攻击波上限10；普通兵政策上限20；多工厂各自独立冷却并按工厂数叠加生产上限；
 - 战略目标：`pickWarTarget` 扫描敌方 core/nest/T_FORT；core 价值最高、nest 次之，结构按辅助价值参与；onlyCore 用于 major-offensive；主核全灭后 nest 仍可作为目标；
 - 大型进攻：`resolveMajorOffensive` → `lastOffensiveResult` → 目标评分；
 - strategy 由 strategyChoice 连续评分选择 balanced/attack/defend/guerrilla；GrandBrain 在实力轴为 losing/behind 且核心无直接威胁时强制 guerrilla（desperation），核心受直接攻击时优先 defend；guerrilla 会生产 raider/bomber/spitter 并释放建设保留和驻军。
-- 实验版激进：`ROLE_HP=[7,10,6,1,1,11,2,6,12]`、`ROLE_MELEE_DAMAGE=[2,3,2,1,1,3,1,2,4]`、`ROLE_MOVE_EVERY=[4,2,3,5,4,6,4,5,7]`；9 兵种有不同体型/头饰/装备；进攻/游击 plan 分主攻/佯攻/突袭，佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；激进计划下 `battleAxisFor` 按 `a.squad` 路由并忽略生产 `frontSector`，`issueCommand` 保留 `via`；攻击波/角色权重更偏 raider/bomber/siege。
-- 当前 9 类角色（含爆破射手）；当前 175 项实验全部应通过。
+- 实验版激进：`ROLE_HP=[7,10,6,1,1,11,2,6,12,5]`、`ROLE_MELEE_DAMAGE=[2,3,2,1,1,3,1,2,4,2]`、`ROLE_MOVE_EVERY=[4,2,3,5,4,6,4,5,7,2]`；9 兵种有不同体型/头饰/装备，另有非智慧蠢虫（不排队/不寻路/直线冲敌，8 只/方，5 HP/2 伤害/2 tick）和每方 2 名冠军攻坚兵（+40 HP/+5 伤害/更大/金冠，900 tick 补员）；普通兵初始4/出生阈值30/政策上限20/攻击波上限10；精锐 +4 HP/+2 伤害/20%；进攻/游击 plan 分主攻/佯攻/突袭，佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；激进计划下 `battleAxisFor` 按 `a.squad` 路由并忽略生产 `frontSector`，`issueCommand` 保留 `via`；攻击波/角色权重更偏 raider/bomber/siege。
+- 当前 9 类角色（含爆破射手）+ 非智慧蠢虫 + 冠军特质；当前 175 项实验全部应通过。
 
 ## 页面外内容
 
