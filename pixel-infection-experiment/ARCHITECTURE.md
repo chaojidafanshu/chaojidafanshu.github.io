@@ -296,7 +296,7 @@ global energy[f] → 核心回复（saving major 项目取 50%）→ upkeep → 
 
 - `buildBattlePlan` 生成 target、三轴、squad 数量；
 - 均衡：core + breach/gate 或 ThinkTank 弱点轴；
-- 激进实验版进攻/游击：主攻薄弱目标 + 佯攻高防高价值 + 突袭低防经济/炮塔；佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；激进计划按 `a.squad` 路由并忽略生产 `frontSector`，`issueCommand` 保留 `via`；
+- 激进实验版进攻/游击：主攻薄弱目标 + 佯攻高防高价值 + 突袭低防经济/炮塔；佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；激进计划按 `a.squad` 路由并忽略生产 `frontSector`，`issueCommand` 保留 `via`；激进计划 `AGGRESSIVE_PLAN_HOLD=180`，ThinkTank 不再覆盖 `battle.aggressive` 的三轴，`withFlankVia` 到 via 后锁定；健康单位不再每次受击就后退，`evadeStepFor` 只在 HP≤45% 时撤离，威胁包含敌炮/弩塔/远程单位并保持 40 tick；
 - 实验版非智慧单位：`ROLE_BUG` 不在 `isCombatRole`/`chooseRole`/角色配额/攻击波内，`moveAnimal` 直接转 `moveBug`（不排队/不寻路，朝最近敌核/敌巢/结构/士兵直线移动，可穿枝叶）；`spawnBugPack` 每90 tick 每方2只、上限8；冠军是攻坚兵 `champion` 特质，每方2名、900 tick 补员，+40 HP/+5 伤害/更大/金冠；普通兵初始4、出生阈值30、政策上限20、波上限10；
 - 大进攻：core + core + core 集中；
 - `dispatchAttackSignals` 给最近单位写 `defenseRequest`；信号到期或目标存亡生成 `lastDefenseReports`；
