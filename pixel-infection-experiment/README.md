@@ -321,7 +321,7 @@ attack/defend/guerrilla/balanced → defense/assault/growth/energy/production/lo
 
 ### energy
 
-- 资源定义：**能量是唯一经济资源**；糖、粮仓、饥饿与运粮已删除，`factionSap` 恒为 Infinity、`spendLocal` 为兼容 no-op；工厂是 2×2 建筑，每工厂最多 1 兵/15 tick，多工厂叠加生产上限；没有硬兵力上限（animalCap=Infinity），没有营地/城镇/城市等级门槛；targetAnimalCap 只作软规划目标；停战期不生产进攻兵种（raider/bomber/siege/spitter/heavy），只保留步兵、施工兵、工程兵和维修兵；raider/bomber 也不会在停战期前往 battle axis，而是在己方核心/工厂待命；根系/枝叶/孢子繁殖按旧糖成本×1.0扣能量，能量为零时不再长新组织。
+- 资源定义：**能量是唯一经济资源**；糖、粮仓、饥饿与运粮已删除，`factionSap` 恒为 Infinity、`spendLocal` 为兼容 no-op；工厂是 2×2 建筑，每工厂最多 1 兵/30 tick，多工厂叠加生产上限；没有硬兵力上限（animalCap=Infinity），没有营地/城镇/城市等级门槛；targetAnimalCap 只作软规划目标；停战期不生产进攻兵种（raider/bomber/siege/spitter/heavy），只保留步兵、施工兵、工程兵和维修兵；raider/bomber 也不会在停战期前往 battle axis，而是在己方核心/工厂待命；根系/枝叶/孢子繁殖按旧糖成本×1.0扣能量，能量为零时不再长新组织。
 - 全局 `energy[f]`：初始 40，上限 200，核心代谢 +0.024 × 自己的核心数/tick（GROWTH_SCALE=2）。
 - 每城本地 `nest.energy`：上限 = 120 + 160×能量站 + 80×储能池（GROWTH_SCALE=2）。
 - 没有道路输能、能量车或运输网络；全局和本地之间自动分拨。
@@ -349,7 +349,7 @@ cost: 50
 ```
 
 - 目标存在、非停战、`strategy=attack`、GrandBrain 的**实力轴**为 `winning/advantage`、至少 12 名战斗兵、且没有 active major 时才建立项目；不再每 50 能量自动开一次。节奏轴不影响该门槛，因此“优势+僵持”仍可发起大进攻。
-- 精锐（elite）是同一 9 工种上的高能量特质，不是新兵种：额外 0.6 energy，+2 HP、+1 伤害，金环标记。只在 major 或实力轴 winning/advantage + attack 时训练，劣势方不买精锐，先把能量换更多兵和新核。
+- 精锐（elite）是同一 9 工种上的高能量特质，不是新兵种：额外 0.6 energy，+4 HP、+2 伤害，金环标记，实验版出现率20%。只在 major 或实力轴 winning/advantage + attack 时训练，劣势方不买精锐，先把能量换更多兵和新核。
 - 先积累到 50；期间普通建设不能从项目专款里花。
 - 存钱期间目标持续重校验：目标核心消失会立即重选；没有合法目标时取消并退款。
 - 完成后设置 `majorOffensive`，持续 1800 tick。
@@ -468,7 +468,7 @@ cost: 50
 - `buildBattlePlan` 生成三轴；均势计划为 ThinkTank/目标轴 + breach/gate 分散轴；激进实验版的进攻/游击为主攻 + 佯攻 + 突袭（带侧翼 via）；大进攻为三轴 core 集中。
 - 攻击波现在是**混编包**而不是单刷突击兵：`ATTACK_ROLE_PACKAGES` 按总攻/强攻/突击兵/进攻/反击/大进攻配置，包含突击兵、攻坚兵、爆破兵、射手、爆破射手；目标为 fort/其他结构时优先 siege+bomber，目标为 nest 时优先 spitter+heavy archer。
 - 攻击波以 waveCap 和 energy 为真实限制，允许超出 standing army cap 形成有限波次；出厂通知会列出本次角色组合。
-- 多工厂是生产上限：每工厂实际出生由 `NEST_SPAWN_INTERVAL=15` 硬限制，多工厂独立冷却并叠加；`wavePerNest = max(2, ceil(waveCap / nestCount))`；`NEST_BROOD_RATE` 仍作为 brood 积累率。
+- 多工厂是生产上限：每工厂实际出生由 `NEST_SPAWN_INTERVAL=30` 硬限制，多工厂独立冷却并叠加；`wavePerNest = max(2, ceil(waveCap / nestCount))`；`NEST_BROOD_RATE` 仍作为 brood 积累率。
 - **Squad 混编协作**：同一 squad 内含 2 种以上战斗职业时，基础攻击、攻坚兵、射手、爆破射手伤害 +1；缓存按 tick 刷新。
 - 正常育幼仍按局部敌情、fort/animal 需求选择专家，不强制编队；wave 只负责把混编直接送上前线；工厂不再占用旧粮仓资源。
 - 重炮可以攻击敌方重炮、核心、工厂和结构；攻坚兵除了攻击工事，也会用近战 animalAttack 自卫近身敌方士兵；结构 HP 与重炮 HP 使用同一套 damageStructure 结算。士兵不再有攻击自伤、离境扣血、饥饿或 1000 tick 寿终；HP 条只反映可见战斗/结构伤害。
