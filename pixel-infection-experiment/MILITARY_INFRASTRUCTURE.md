@@ -19,7 +19,7 @@
 
 - 士兵不育，只能由工厂生产。
 - 冠军是攻坚兵上的强个体特质（+40 HP/+5 伤害/体型放大/金冠），不是新兵种；每方同时最多2名，阵亡后每900 tick 补到2名。
-- 蠢虫不属于 AI 编制；`isCombatRole` 返回 false，`chooseRole`/角色配额/攻击波不会生产它；由工厂按 `BUG_SPAWN_EVERY` 独立产出。普通士兵另有 `SOLDIER_CAP=20` 政策上限（攻击波可临时超过）。
+- 蠢虫不属于 AI 编制；`isCombatRole` 返回 false，`chooseRole`/角色配额/攻击波不会生产它；由工厂按 `BUG_SPAWN_EVERY` 独立产出。普通士兵没有硬上限（`animalCap` 仍为 Infinity）；数量由 energy、brood 积累率、出生间隔和攻击波共同约束。
 - 步兵可被 PatrolAdvisor 分配 `patrolDuty`；不是新兵种。
 - 没有侦察兵、巨型单位或空壳。
 - 所有 9 工种都在全工种模拟战斗中生成。

@@ -819,7 +819,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         <b>战役与攻击波</b>：strategy 由 power/threat/损坏/结构信号/major 连续评分选择 balanced/attack/defend/guerrilla；GrandBrain 在实力轴为 losing/behind 且核心无直接威胁时强制 guerrilla 并释放建设保留/驻军；非常劣势时城市普通建设预算降到15%，兵力和新核心优先于城市扩张；核心被直接攻击时优先 defend。占领：地面战斗兵站在敌人所有且为空、无敌军近邻的领土格上，连续 24 tick 后该格归己方；结构/植物格不参与；领土改变后 CityBrain 可在新己方格选址建设。FrontBrain 可在 own/neutral 空位建临时野战掩体（2×2，2 energy，14 HP，1200 tick，半径5减伤35%）和野战兵营（2×2，4 energy，18 HP，1800 tick，半径5回复）；掩体/野战兵营以实际班组质心选址，士兵受击/低血可提出设施提案；当前实验性移除每方数量上限与每次2个上限，只保留 energy、2×2 空位、班组/提案和生命周期约束，建造时中立格归己，不进入 CityBrain plan、不新建城市。远程单位（射手/爆破射手）在同等距离会优先选择未被掩体保护的敌方士兵；命中会压制目标（`suppressedUntil`），被压制单位伤害 -1（最低 1），掩体内压制时间 ×0.6。掩体在半径外会遮挡攻击线：目标选择优先有效视线，被遮挡的射击只施加压制、不造成伤害。同时位于掩体和野战兵营范围内的单位获得 1.45× 治疗，掩体与兵营开始形成配套。实验同时移除储能池与工事的固定数量上限，只保留 energy、占地/空位与结构成本约束。战略目标不只核心：核心价值最高，其次工厂，再看作为工具的结构；主核全灭后工厂仍是目标。ThinkTank 存在时三轴是其主目标/第二弱点/敌核，并实际分配给三个 squad；只有 major 才三轴同核。无 ThinkTank 计划时回退为普通目标 + breach/gate 分散轴。攻击波不再单刷突击兵：按 total/assault/raid/offense/counter/major 标签生成混编角色包（突击兵、攻坚兵、爆破兵、射手、爆破射手）；目标为工事/结构时前置 siege+bomber，目标为工厂时前置 spitter+heavy；wave 可超出 standing cap，但受 waveCap 与资源限制；wavePerNest=max(2,ceil(waveCap/工厂数))，单城单工厂也能出完整混编波；GROWTH_SCALE=2 下 NEST_BROOD_RATE=0.06、WAVE_MAX=16；同 squad 内有 2 种以上战斗职业时基础攻击/攻坚兵/射手/爆破射手伤害 +1；出厂通知会列出本次角色组合。<br>
         <b>开局停战</b>：3000 tick 不可交战；士兵攻击、炮台、攻坚兵、射手、爆破射手、爆破兵和敌方领土化停火；根/孢子只能向己方/中立格扩张，建设、energy 生产继续。实验场与全工种战斗豁免停战。<br>
         <b>实验版进攻</b>：进攻/游击不再把三队都压在同一目标；主队打薄弱目标，一队佯攻敌方高价值/高防目标吸走守军，另一队走偏离直路的侧翼 via 去拆低防经济或炮塔。目标评分会按 9×9 扇区的敌方战斗力/结构密度惩罚防守，不再只看最近距离；三队按 squad 分路，激进计划下不会被生产 frontSector 吸到同一目标。激进计划锁定约180 tick，ThinkTank 不再覆盖激进三轴；到达侧翼 via 后锁定，不再在 via/目标之间来回；健康士兵不再每次受击就后退，HP≤45% 才撤，撤退时把敌炮/弩塔/远程单位当威胁并保持40 tick。驻军守卫到达岗位休息点后稳定休息，只有岗位结构被毁才回 home，不再在岗位/家两格之间来回抖。<br>
-        <b>实验版生物与冠军</b>：蠢虫由工厂每90 tick 产出2只，每方最多8只；5 HP、2 伤害、2 tick/步，不排队不寻路，战争期只朝最近敌核/敌巢/结构/士兵直线冲撞（无视树叶），和平期不出巢。每方同时最多2名冠军攻坚兵：+40 HP、+5 伤害、体型放大、金冠；阵亡后每900 tick 补到2名。普通士兵初始4、出生间隔30、政策上限20、攻击波上限10。<br>
+        <b>实验版生物与冠军</b>：蠢虫由工厂每90 tick 产出2只，每方最多8只；5 HP、2 伤害、2 tick/步，不排队不寻路，战争期只朝最近敌核/敌巢/结构/士兵直线冲撞（无视树叶），和平期不出巢。每方同时最多2名冠军攻坚兵：+40 HP、+5 伤害、体型放大、金冠；阵亡后每900 tick 补到2名。普通士兵初始4、出生间隔30、攻击波上限10，没有普通兵硬上限；数量由 energy、brood、出生间隔和攻击波共同决定。冠军/蠢虫的血量、上限是强个体/虫群的设计目标，不是普通士兵人数封顶。<br>
         <b>氧气与视野</b>：物质总量上限/守恒账已删除，土壤不再阻止根系、建筑、士兵或孢子；氧气仍是独立气体场。滚轮/按钮缩放 1~6 倍，拖动平移；悬停格显示类型、HP、枝级、O₂、根深与领土。“复位”回全图。速度滑块除请求值外，还显示约 1 秒窗口的实际 tick/s。<br>
         <b>开局起点</b>：手动模式下双方 Y 可分别设置；默认前后距离约 40–50 格并保持列的左右镜像。<br>
         <b>胜利解禁</b>：一方的全部活体（核、枝、叶、工厂、士兵、孢子）归零才算灭绝；静态结构不计为活着。最后一批核失去后树体分批枯倒、脱落、进入凋落物；剩余孢子失去萌发资格。胜利后不再播放重炮庆祝：胜者城市进入“全城解禁”，不再受能源、领土、道路和建设半径限制，根系/领土与兵营、住房、工坊、能量站、弩塔持续疯狂扩张；败者城市冻结。手动增援与工事仍被拒绝。<br>
@@ -1090,7 +1090,6 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     BUG_SPAWN_EVERY: 90,
     BUG_PACK: 2,
     BUG_COST: 0.3,
-    SOLDIER_CAP: 20,
     CHAMPION_HP: 40,
     CHAMPION_DAMAGE: 5,
     CHAMPION_SCALE: 1.55,
@@ -8177,11 +8176,6 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   function spawnAnimal(f, free, forcedRole, forcedNest, bypassCap, forcedSquad, forcedElite) {
     if (!free) {
       if (!bypassCap && countAnimals(f) >= animalCap(f)) return false;
-      if (!bypassCap) {
-        let soldiers = 0;
-        for (const a of animals) if (!a.dead && a.faction === f && a.role !== ROLE_BUG) soldiers++;
-        if (soldiers >= CFG.SOLDIER_CAP) return false;
-      }
     }
     const pool = nests.filter(n => n.f === f);
     if (!pool.length) return false;
