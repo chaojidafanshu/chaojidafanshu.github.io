@@ -1064,6 +1064,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     REPAIR_AMOUNT: 2,
     REPAIR_COST: 1.2,
     REPAIR_COOLDOWN: 14,
+    JOB_RETRY_COOLDOWN: 90,
     ENGINEER_RATE: 0.45,
     PRUNE_EVERY: 30,
     SPITTER_RANGE: 3,
@@ -6710,7 +6711,14 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   function claimBuildJob(a, homeNest) {
     const f = a.faction;
     ensureBuildJobs(f);
+    if (t < (a.jobCooldownUntil || 0)) return null;
     if (a.buildJob && a.buildJob.owner === a && a.buildJob.status === "active") {
+      const occ = animalAt(a.buildJob.r, a.buildJob.c, null);
+      if (occ && occ !== a) {
+        releaseBuildJob(a);
+        a.jobCooldownUntil = t + CFG.JOB_RETRY_COOLDOWN;
+        return null;
+      }
       const k = buildJobKind(f, a.buildJob);
       if (k === "wall") {
         if (a.buildJob.approvedStage === "wall" && wallSiteBuildable(f, a.buildJob.r, a.buildJob.c)) return a.buildJob;
@@ -6734,6 +6742,14 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       if (kind !== "wall" && kind !== "turret") continue;
       if (job.approvedStage !== kind) continue;
       if (kind === "wall" && !wallSiteBuildable(f, job.r, job.c)) continue;
+      if (kind === "wall" && factionSap(f, job.r, job.c) < CFG.SAP_COST_FORT) continue;
+      if (kind === "turret") {
+        const j = job.r * N + job.c;
+        if (cellAt(j) !== cellOf(f, T_FORT) || turretFlag[j] || roadAt(j)
+          || factionSap(f, job.r, job.c) < CFG.TURRET_COST) continue;
+      }
+      const occ = animalAt(job.r, job.c, null);
+      if (occ && occ !== a) continue;
       if (!best || job.priority > best.priority) best = job;
     }
     if (!best) { a.buildJob = null; return null; }
@@ -6921,6 +6937,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   function claimRepairJob(a, homeNest) {
     const f = a.faction;
     ensureRepairJobs(f);
+    if (t < (a.jobCooldownUntil || 0)) return null;
     if (a.repairJob) {
       const crew = a.repairJob.crew || (a.repairJob.crew = []);
       if (a.repairJob.status === "active" && a.repairJob.approved && repairJobNeeds(a.repairJob)) {
@@ -6934,6 +6951,8 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       if (job.status !== "pending" && job.status !== "active") continue;
       if (!job.approved) continue;
       if (!repairJobNeeds(job)) continue;
+      if (!cityEnergyAffordable(f, job.r, job.c, CFG.ENERGY_REPAIR, 0)
+        || factionSap(f, job.r, job.c) < CFG.REPAIR_COST) continue;
       job.crew = job.crew || [];
       const aliveCrew = job.crew.filter(c => !c.dead);
       const struct = job.structureId != null ? structures[job.structureId] : null;
@@ -8842,6 +8861,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
           }
           if (occupiedByOther) {
             releaseBuildJob(a);
+            a.jobCooldownUntil = t + CFG.JOB_RETRY_COOLDOWN;
             goal = a.r === bt.r && a.c === bt.c
               ? (openCellNear(bt.r, bt.c, 2, a.faction) || patrolHomeOrCore(a, homeNest, 3))
               : patrolHomeOrCore(a, homeNest, 3);
@@ -8865,7 +8885,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
               built = true;
             }
           }
-          if (!built) { releaseBuildJob(a); goal = patrolHomeOrCore(a, homeNest, 3); }
+          if (!built) { releaseBuildJob(a); a.jobCooldownUntil = t + CFG.JOB_RETRY_COOLDOWN; goal = patrolHomeOrCore(a, homeNest, 3); }
           if (built && a.r === bt.r && a.c === bt.c) {
             const off = openCellNear(bt.r, bt.c, 2, a.faction);
             if (off) {
@@ -8901,6 +8921,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
             }
             if (!repaired) {
               if (!cityEnergyAffordable(a.faction, tgt.r, tgt.c, CFG.ENERGY_REPAIR, 0) || factionSap(a.faction, tgt.r, tgt.c) < CFG.REPAIR_COST || !repairJobNeeds(rjob)) releaseRepairJob(a);
+              a.jobCooldownUntil = t + CFG.JOB_RETRY_COOLDOWN;
               goal = patrolHomeOrCore(a, homeNest, 3);
             }
             if (repaired) finishRepairJob(a);
