@@ -548,7 +548,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   <main>
     <section class="stage">
       <div class="battle-controls" id="battleControls">
-        <button id="btnStartBattle" class="primary">开始交战</button>
+        <button id="btnStartBattle" class="primary">开始游戏</button>
         <button id="btnHelp">游戏说明</button>
       </div>
       <div class="map-viewport" id="mapViewport">
@@ -1682,7 +1682,8 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   let eventLog = [];
   let majorEvents = [];
   let t = 0;
-  let playing = true;
+  let playing = false;
+  let started = false;
   let acc = 0;
   let tickRate = CFG.TICK_RATE;
   let simRng = mulberry32((CFG.SEED ^ 0x9e3779b9) >>> 0);
@@ -11003,6 +11004,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       mapPanY = mapViewport.clientHeight / 2 - (mid.r / N) * canvas.clientHeight * mapZoom;
       applyMapView();
     }
+    started = true;
     playing = true;
     acc = 0;
     refreshPlayBtn();
@@ -19390,17 +19392,35 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   let renderIntervalMs = 16;
   let speedSampleAt = 0, speedSampleT = 0;
   function refreshPlayBtn() {
-    document.getElementById("btnPlay").textContent = playing ? "暂停" : "继续";
+    const b = document.getElementById("btnPlay");
+    if (!b) return;
+    b.textContent = started ? (playing ? "暂停" : "继续") : "暂停";
+    b.disabled = !started;
   }
   function refreshStartBtn() {
     const b = document.getElementById("btnStartBattle");
     if (!b) return;
     const war = !inPeace();
-    const label = war ? "交战中" : "开始交战";
+    let label = "开始游戏", disabled = false;
+    if (started) {
+      if (war) { label = "交战中"; disabled = true; }
+      else { label = "跳过停战"; disabled = false; }
+    }
     if (b.textContent !== label) b.textContent = label;
-    if (b.disabled !== war) b.disabled = war;
+    if (b.disabled !== disabled) b.disabled = disabled;
+  }
+  function startGame() {
+    if (started || victoryWinner >= 0) return;
+    started = true;
+    playing = true;
+    acc = 0;
+    refreshPlayBtn();
+    refreshStartBtn();
+    notify("开始游戏", "info", -1);
+    render();
   }
   function startBattle() {
+    if (!started) { startGame(); return; }
     if (victoryWinner >= 0) return;
     peaceWaived = true;
     t = Math.max(t, CFG.PEACE_TICKS + 1);
@@ -19523,10 +19543,14 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   }
 
   document.getElementById("btnPlay").addEventListener("click", () => {
+    if (!started) return;
     playing = !playing; acc = 0; refreshPlayBtn();
     if (!playing) refreshSpeedLabel(null);
   });
-  document.getElementById("btnStartBattle").addEventListener("click", startBattle);
+  document.getElementById("btnStartBattle").addEventListener("click", () => {
+    if (!started) startGame();
+    else if (inPeace()) startBattle();
+  });
   document.getElementById("btnHelp").addEventListener("click", () => {
     const modal = document.getElementById("helpModal");
     if (modal) modal.classList.add("open");
@@ -19544,6 +19568,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     startAllRoleBattle();
   });
   document.getElementById("btnStep").addEventListener("click", () => {
+    if (!started) { started = true; refreshPlayBtn(); refreshStartBtn(); }
     playing = false; refreshPlayBtn(); tick(); render();
   });
   document.getElementById("btnReset").addEventListener("click", () => {
@@ -19655,6 +19680,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   resetSim();
   tickRate = CFG.TICK_RATE;
   refreshPlayBtn();
+  refreshStartBtn();
   setupMapView();
   render();
   requestAnimationFrame(loop);
