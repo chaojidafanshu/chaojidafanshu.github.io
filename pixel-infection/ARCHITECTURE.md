@@ -62,7 +62,7 @@ energyProjects             挂在 brain 上
 - 设施配套包（加成而非硬前置，半径 20 格，位置不固定）：`FACILITY_PACKAGES` 定义 energy/storage、barracks/house、workshop/energy、cannon/workshop；`structureSupportInfo` 计算 active/bonus；energy cap、guardTarget、engineerTarget、cannon damage 读取它；`bestSupportPartnerSite` 为缺少配套的基地结构找最近合法 partner site，并交给 Growth/Energy/Production/Logistics advisor 形成正常提案（仍需 CityCouncil 预算）；`bestCitySite` 对合法 site 加 support 权重，并以 `enemyCannonsFor`/`citySiteCannonDanger` 避开敌重炮危险区；`structureReport` 和 world `structureRecords` 带 support。
 - 孢子落点先过 TreeBrain：`sporeSpot` 读取 `corePlacementPlan` 的 mode/emergency/target，按己方领土、核心密度、支援设施、敌压、目标方向和 immediate core/turret 可行性给候选打分；敌方领土、道路、动物占位、已有孢子和占用格被拒绝。`plantQualityPick` 只在高质量区间加权，保留采样变化；`brains[f].lastSporePick` 记录 mode/far/origin/chosen/candidates/score/target，`getSporePlacement()` 可审计。
 - 新孢子萌发在前述落点附近（`bestCoreSiteNear`）再选择最高 support 的空位；至少需要 2 类设施空间；不是直接使用落地格。正常搜索半径 1，emergency 8；`updateSpores` 仍必须通过 `corePlacementDecision`。`sporeCells` 是孢子占位 Set，随 add/remove/reset 维护，候选查询不再逐个扫描 spores。
-- 起始镜像点 `findStartPair` 从 32 个候选中按两侧较低的 support 分数选择；手动起点保持用户指定。
+- 实验版起始点 `findStartPair` 按各自 Y 选择、列左右镜像；手动起点保持用户指定的 Y/列。原版保持双方同 y。
 - 没有分工厂/前哨/新城概念；每个 faction 一座既有城市，增长只通过新建/升级既有城市结构。
 - CityBrain context 的 `coreSupport` 暴露当前核心位置支持。
 - 这是**选址/容量评分**，不是自动施工；设施仍由 CityBrain/顾问建设。
@@ -234,6 +234,7 @@ CityCouncil 处理：
 - `guardTarget(f)`：attack 系数 0.58、guerrilla 0.68、balanced 1、defend 1.28；防御子脑可以强制拉高（exposed/critical/core warning/signals high）。最低守卫 = 兵营驻军容量的一半 + 核心/重炮上限 + 2，保证 attack 不会清空关键岗位。`engineerTarget(f)`：attack/guerrilla 降低、defend 提高；维修积压（economy/defense repair backlog 或 repairPressure）会覆盖压低并增加目标。
 - `chooseRole(f, nest)` 不再按固定最低编制或分支顺序返回；它按各 role 的 quota 缺口乘以局部权重（局部敌情、附近堡垒、损坏结构、计划需求、驻军/巡逻请求、维修压力）选择。局部权重只改变“先补哪一个缺口”，不取消 quota。
 - 防御预算按战线：`dispatchAttackSignals` 先按 9×9 扇区的 `attackSignalFrontKey` 分组并把 `defenseGoal` 拆给各战线，再按 `attackSignalWeight`（核心/工厂/工事/士兵、HP 比例、累计伤害、攻击者数和 sourceIds、未满足缺口）拆到单信号；`b.defenseAllocation`、`s.frontKey/defenseWeight/frontBudget/defenseQuota` 可审计。仍是 FrontBrain 的统一派兵与总预算；frontPools 提供扇区 roster/commander 元数据、defenseBudget/defenseWeight 与 productionBudget，活跃 front 已有局部 DEFEND 命令根，但还不是每战线独立建设预算。
+- 驻军休息点：守卫在 `garrisonDutyPoint(a)` 返回 null 时先分辨“已在岗位休息”还是“岗位结构死亡/失效”，只有后者才回退 `patrolNear(homeNest)`；此前所有 null 都回退 home，导致守卫在岗位/家两个 restSpot 之间反复切换形成开场抖动；
 - 驻军召回：`updateFrontBrains` 对普通 attack 只从 patrolDuty + 非关键 garrison 中按 `guardDutyRecallFraction` 选一部分；`cannon`/`barracks` 驻军受保护；defense 的 exposed/core critical 直接返回 0，thin/warning/signals high 会降低比例。`a.frontRecall` 让这些步兵在移动侧改用 battleGoal；`patrolAdvisor` 和 garrison 分配会扣除/跳过 frontRecall 步兵，避免刚召回又被重新驻防。major/desperation 保留全部释放。
 - 多源剩余生产：所有 quota 满足后，attack/balanced/guerrilla 的剩余兵尝试 raider，defend 尝试 guard；停战期剩余兵尝试 raider 并被 `spawnAnimal` 的停战规则拒绝，避免把所有剩余出生都变成 guard。
 
@@ -295,7 +296,9 @@ global energy[f] → 核心回复（saving major 项目取 50%）→ upkeep → 
 ## 7. FrontBrain 与战斗
 
 - `buildBattlePlan` 生成 target、三轴、squad 数量；
-- 普通：core + breach/gate 分散；
+- 均衡：core + breach/gate 或 ThinkTank 弱点轴；
+- 激进实验版进攻/游击：主攻薄弱目标 + 佯攻高防高价值 + 突袭低防经济/炮塔；佯攻/突袭带侧翼 via，目标评分按 `frontProfiles` 防守密度；激进计划按 `a.squad` 路由并忽略生产 `frontSector`，`issueCommand` 保留 `via`；激进计划 `AGGRESSIVE_PLAN_HOLD=180`，ThinkTank 不再覆盖 `battle.aggressive` 的三轴，`withFlankVia` 到 via 后锁定；健康单位不再每次受击就后退，`evadeStepFor` 只在 HP≤45% 时撤离，威胁包含敌炮/弩塔/远程单位并保持 40 tick；
+- 实验版非智慧单位：`ROLE_BUG` 不在 `isCombatRole`/`chooseRole`/角色配额/攻击波内，`moveAnimal` 直接转 `moveBug`（不排队/不寻路，朝最近敌核/敌巢/结构/士兵直线移动，可穿枝叶）；`spawnBugPack` 每90 tick 每方2只、上限8；冠军是攻坚兵 `champion` 特质，每方2名、900 tick 补员，+40 HP/+5 伤害/更大/金冠；普通兵初始4、出生阈值30、波上限10，没有普通兵硬上限（`animalCap` 仍为 Infinity）；
 - 大进攻：core + core + core 集中；
 - `dispatchAttackSignals` 给最近单位写 `defenseRequest`；信号到期或目标存亡生成 `lastDefenseReports`；
 - SquadGroup v1 三班组 + 任务板；

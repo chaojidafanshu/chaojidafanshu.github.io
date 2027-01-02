@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>像素传染 · 双树战争 V3</title>
+<title>像素传染 · 双树战争 V3 激进实验版</title>
 
 <!-- ============================================================
      创造性标注（按课程要求写在 <head> 注释里）
@@ -538,9 +538,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
 <div class="app">
   <header>
     <div>
-      <span class="eyebrow">PIXEL INFECTION · V3</span>
+      <span class="eyebrow">PIXEL INFECTION · V3 AGGRESSIVE</span>
       <h1>青栎<span class="vs">VS</span>赤枫</h1>
-      <p>180 × 180 环面 · 双树战争</p>
+      <p>180 × 180 环面 · 双树战争 · 激进实验版（起点 Y 可不同）</p>
     </div>
     <div class="live"><i></i>实时双树战争</div>
   </header>
@@ -612,9 +612,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         
       </div>
       <div class="policy-row start-row">
-        <label>起点 <select id="startMode"><option value="random">随机左右对称</option><option value="manual">手动</option></select></label>
+        <label>起点 <select id="startMode"><option value="random">随机（列镜像，Y 可不同）</option><option value="manual">手动</option></select></label>
         <label>青 <input id="startAr" type="number" min="0" max="179" value="78"><input id="startAc" type="number" min="0" max="179" value="67"></label>
-        <label>赤 <input id="startBr" type="number" min="0" max="179" value="78" readonly><input id="startBc" type="number" min="0" max="179" value="112"></label>
+        <label>赤 <input id="startBr" type="number" min="0" max="179" value="78"><input id="startBc" type="number" min="0" max="179" value="112"></label>
         <button id="btnApplyStart">应用起点</button>
       </div>
 
@@ -797,9 +797,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
 
       <details class="note">
         <summary>规则 / 回路 / 结构 / energy</summary>
-        <b>地图与目标</b>：180×180 全陆地环面，边界循环、无海洋；默认视野约 120×120，缩到 1× 可看全图。双树起点同一行、左右镜像，地形不提供优势。胜利看全部活体灭绝。<br>
+        <b>地图与目标</b>：180×180 全陆地环面，边界循环、无海洋；默认视野约 120×120，缩到 1× 可看全图。实验版双树起点列左右镜像、双方 Y 可不同；地形不提供优势。胜利看全部活体灭绝。<br>
         <b>两棵树与繁殖</b>：青栎与赤枫的核、枝、叶按固定发育规则生长；孢子只由成熟叶簇和根尖释放，孢子是唯一繁殖来源。新核只能由孢子萌发；死组织不复活，核永久固定，没有移动核或 P 核。孢子落点不再纯随机：TreeBrain 读取 corePlacementPlan 的姿态/紧急度/目标，按己方领土、核心密度、支援设施、敌压与目标方向给候选打分；敌方领土、道路、动物占位和占用格直接拒绝。萌发时再由 corePlacementDecision 检查 support/过密/暴露。<br>
-        <b>九个工种</b>：步兵、突击兵、爆破兵、施工兵、维修兵、攻坚兵、工程兵、射手、爆破射手。士兵由工厂生产，不自行繁殖。精锐是同一 9 工种上的额外能量特质，不是第 10 个兵种：+2 HP、+1 伤害、金环；只在 major 或实力轴 winning/advantage+attack 时训练，劣势方不买精锐。基础 HP 为步兵4、突击兵7、爆破兵5、施工兵1、维修兵1、攻坚兵7、工程兵2、射手5、爆破射手8。没有侦察兵、巨型单位或空壳。<br>
+        <b>九个工种</b>：步兵、突击兵、爆破兵、施工兵、维修兵、攻坚兵、工程兵、射手、爆破射手。士兵由工厂生产，不自行繁殖。精锐是同一 9 工种上的额外能量特质，不是第 10 个兵种：+4 HP、+2 伤害、金环；只在 major 或实力轴 winning/advantage+attack 时训练，劣势方不买精锐，实验版出现率20%。实验版基础 HP 为步兵7、突击兵10、爆破兵6、施工兵1、维修兵1、攻坚兵11、工程兵2、射手6、爆破射手12、蠢虫5；近战伤害为步兵2、突击兵3、爆破兵2、施工兵1、维修兵1、攻坚兵3、工程兵1、射手2、爆破射手4、蠢虫2；移动间隔（tick/步）为步兵4、突击兵2、爆破兵3、施工兵5、维修兵4、攻坚兵6、工程兵4、射手5、爆破射手7、蠢虫2。没有侦察兵或空壳；冠军是攻坚兵上的强个体特质，不是新兵种；蠢虫是非智慧生物。<br>
         <b>工厂、核与城市</b>：每方有主核/主工厂与分工厂；主工厂被毁后由最老分工厂继承。工厂是士兵唯一生产入口；主核决定战略目标。CityBrain 与 TreeBrain 是同级并行层，不互相审批；TreeBrain 通过 policy、预算、目标、项目影响，CityBrain 自行授权本地预算。<br>
         <b>城市顾问</b>：Defense、Assault、Growth、Energy、Production、Logistics、Patrol 七类顾问加 CityCouncil。CityBrain 先计算 energy/house/barracks/workshop 的 desired/actual/gap/focus；需求由战略容量 targetAnimalCap=round((baseAnimalCap+ambition(posture)+floor(pop/4))×GROWTH_SCALE) 推导；GROWTH_SCALE=2 同时放大目标容量、防御目标与选址半径。兵营需求至少 2，且随容量增加；兵营选址在前向军事带（barracksBand），且会避开敌方重炮的硬危险半径（射程+3），存在安全候选时不会继续贴着敌炮建；无安全候选才回退到风险最低格。已有 house/energy/barracks/workshop 若处于敌炮硬危险区，CityBrain 每 120 tick 最多将一座先建后拆地迁到安全区。plan 同时给出 defense.turrets/cannons/offenseCannons 的威胁覆盖目标；Growth/Energy/Production 只有对应 gap>0 才提议，focus 给排序加有限权重；无合法新地块时转为结构升级。Defense 提出防守炮/弩塔；Assault 提出进攻炮并读取 FrontBrain/TreeBrain 的战役目标；Patrol 是步兵的巡逻行为，不是新兵种。Patrol advisor 还会把步兵分配为关键结构驻军：cannon/energy/barracks/workshop/house，同一结构最多 1 人，可使用 field reserve，结构死亡后清除。子脑提案有明确所有权 ADVISOR_CAPABILITIES：defense=防守炮/弩塔、assault=进攻炮、growth=house、energy=energy、production=barracks/workshop、logistics=storage、patrol=patrol/garrison；越权提案进入 city.invalidProposals。constructionFeedback 按 advisor 汇总为 advisorFeedback，失败多则 bias 为负、成功多则为正，进入下一轮 weightedPriority；不是所有子脑共用一条全局权重。<br>
         <b>动作接口</b>：ACTION_INTERFACE 定义每个 action 的 owner、basis、feedback、effect；player=援兵 reinforce / 手动工事 / 手动拆除 manual-demolish（地图悬停后按“拆”，只允许己方结构）/ 手动复建 manual-rebuild（按该阵营“复建”在旧位重建最近手动拆除的己方结构）/ 手动门 manual-door（悬停己方普通墙后按“门”，己方地面单位可通行、敌方仍阻挡），advisor=build/upgrade/replace/clear/patrol/garrison，city=spawn-brood/repair，tree=core-placement/major-offensive/retarget-project/strategy/reserve，front=dispatch-defense/attack-signal/attack-wave/field-triage。手动增援按钮现在走 performPlayerAction(f,"reinforce",{role})，成功/失败写 playerActionFeedback；失败原因包括 no-nest/animal-cap/no-energy/no-sap/no-spot/no-soil/victory。AI 援兵由 spawn-brood/dispatch-defense/attack-wave 负责，不复用玩家权限。各层结果还会归一到 actionEvents（owner/action/faction/cityId/ok/reason/basis/detail），用 getActionEvents 查看；各脑自己的反馈账本仍保留并驱动下一步决策。动作选择另按 proposalFeedback（advisor:type:kind:purpose）区分 exact action；attempts 加成上限 2；同轮 advisor 通过 activeSiteClaims 选择不同 footprint；replace 仅按 kind/r/c 去重。<br>
@@ -818,8 +818,10 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         <b>攻击信号与反馈</b>：受击目标生成 AttackSignal 进入 CityBrain/TreeBrain；sourceIds 追踪远程攻击者，FrontBrain dispatchAttackSignals 先按 9×9 扇区战线权重拆分 defenseGoal，再按目标类型/HP/伤害/攻击者/缺口拆分到单信号，派最近单位并保留防御预备队：普通结构 45% 战斗单位、核心/工厂或 HP≤40% 结构 70%，且多信号合计受 defenseGoal 总预算限制；major 或实力轴 losing 的 desperate 状态会释放驻军/巡逻进入进攻 squad，正常条件下驻军仍留守。重炮会攻击敌方重炮、核心、工厂和结构，重炮之间可以互相命中并扣结构 HP；射程内存在敌方重炮时优先反炮兵。士兵 HP 只来自可见战斗、结构/炮火和明确效果；不再有攻击自伤、离境扣血或 1000 tick 寿终。信号到期或目标存亡时生成 DefenseReport；major-offensive 结束生成 OffensiveResult；失败目标会降低后续目标评分。结构受损进入 repair job，修好后报告恢复。<br>
         <b>战役与攻击波</b>：strategy 由 power/threat/损坏/结构信号/major 连续评分选择 balanced/attack/defend/guerrilla；GrandBrain 在实力轴为 losing/behind 且核心无直接威胁时强制 guerrilla 并释放建设保留/驻军；非常劣势时城市普通建设预算降到15%，兵力和新核心优先于城市扩张；核心被直接攻击时优先 defend。占领：地面战斗兵站在敌人所有且为空、无敌军近邻的领土格上，连续 24 tick 后该格归己方；结构/植物格不参与；领土改变后 CityBrain 可在新己方格选址建设。FrontBrain 可在 own/neutral 空位建临时野战掩体（2×2，2 energy，14 HP，1200 tick，半径5减伤35%）和野战兵营（2×2，4 energy，18 HP，1800 tick，半径5回复）；掩体/野战兵营以实际班组质心选址，士兵受击/低血可提出设施提案；当前实验性移除每方数量上限与每次2个上限，只保留 energy、2×2 空位、班组/提案和生命周期约束，建造时中立格归己，不进入 CityBrain plan、不新建城市。远程单位（射手/爆破射手）在同等距离会优先选择未被掩体保护的敌方士兵；命中会压制目标（`suppressedUntil`），被压制单位伤害 -1（最低 1），掩体内压制时间 ×0.6。掩体在半径外会遮挡攻击线：目标选择优先有效视线，被遮挡的射击只施加压制、不造成伤害。同时位于掩体和野战兵营范围内的单位获得 1.45× 治疗，掩体与兵营开始形成配套。实验同时移除储能池与工事的固定数量上限，只保留 energy、占地/空位与结构成本约束。战略目标不只核心：核心价值最高，其次工厂，再看作为工具的结构；主核全灭后工厂仍是目标。ThinkTank 存在时三轴是其主目标/第二弱点/敌核，并实际分配给三个 squad；只有 major 才三轴同核。无 ThinkTank 计划时回退为普通目标 + breach/gate 分散轴。攻击波不再单刷突击兵：按 total/assault/raid/offense/counter/major 标签生成混编角色包（突击兵、攻坚兵、爆破兵、射手、爆破射手）；目标为工事/结构时前置 siege+bomber，目标为工厂时前置 spitter+heavy；wave 可超出 standing cap，但受 waveCap 与资源限制；wavePerNest=max(2,ceil(waveCap/工厂数))，单城单工厂也能出完整混编波；GROWTH_SCALE=2 下 NEST_BROOD_RATE=0.06、WAVE_MAX=16；同 squad 内有 2 种以上战斗职业时基础攻击/攻坚兵/射手/爆破射手伤害 +1；出厂通知会列出本次角色组合。<br>
         <b>开局停战</b>：3000 tick 不可交战；士兵攻击、炮台、攻坚兵、射手、爆破射手、爆破兵和敌方领土化停火；根/孢子只能向己方/中立格扩张，建设、energy 生产继续。实验场与全工种战斗豁免停战。<br>
+        <b>实验版进攻</b>：进攻/游击不再把三队都压在同一目标；主队打薄弱目标，一队佯攻敌方高价值/高防目标吸走守军，另一队走偏离直路的侧翼 via 去拆低防经济或炮塔。目标评分会按 9×9 扇区的敌方战斗力/结构密度惩罚防守，不再只看最近距离；三队按 squad 分路，激进计划下不会被生产 frontSector 吸到同一目标。激进计划锁定约180 tick，ThinkTank 不再覆盖激进三轴；到达侧翼 via 后锁定，不再在 via/目标之间来回；健康士兵不再每次受击就后退，HP≤45% 才撤，撤退时把敌炮/弩塔/远程单位当威胁并保持40 tick。驻军守卫到达岗位休息点后稳定休息，只有岗位结构被毁才回 home，不再在岗位/家两格之间来回抖。<br>
+        <b>实验版生物与冠军</b>：蠢虫由工厂每90 tick 产出2只，每方最多8只；5 HP、2 伤害、2 tick/步，不排队不寻路，战争期只朝最近敌核/敌巢/结构/士兵直线冲撞（无视树叶），和平期不出巢。每方同时最多2名冠军攻坚兵：+40 HP、+5 伤害、体型放大、金冠；阵亡后每900 tick 补到2名。普通士兵初始4、出生间隔30、攻击波上限10，没有普通兵硬上限；数量由 energy、brood、出生间隔和攻击波共同决定。冠军/蠢虫的血量、上限是强个体/虫群的设计目标，不是普通士兵人数封顶。<br>
         <b>氧气与视野</b>：物质总量上限/守恒账已删除，土壤不再阻止根系、建筑、士兵或孢子；氧气仍是独立气体场。滚轮/按钮缩放 1~6 倍，拖动平移；悬停格显示类型、HP、枝级、O₂、根深与领土。“复位”回全图。速度滑块除请求值外，还显示约 1 秒窗口的实际 tick/s。<br>
-        <b>开局起点</b>：手动模式下青栎 Y 是双方共用行，赤枫 Y 只读同步；默认前后距离约 40–50 格并保持左右镜像。<br>
+        <b>开局起点</b>：手动模式下双方 Y 可分别设置；默认前后距离约 40–50 格并保持列的左右镜像。<br>
         <b>胜利解禁</b>：一方的全部活体（核、枝、叶、工厂、士兵、孢子）归零才算灭绝；静态结构不计为活着。最后一批核失去后树体分批枯倒、脱落、进入凋落物；剩余孢子失去萌发资格。胜利后不再播放重炮庆祝：胜者城市进入“全城解禁”，不再受能源、领土、道路和建设半径限制，根系/领土与兵营、住房、工坊、能量站、弩塔持续疯狂扩张；败者城市冻结。手动增援与工事仍被拒绝。<br>
         <b>当前缺口</b>：第一版 frontPools 已分配扇区征兵、commander 元数据、defenseBudget 与 productionBudget（战斗生产预算，耗尽后拒绝战斗生产），活跃 front 已有局部 DEFEND 命令根，但还没有每战线独立建设预算；按战线的严格防御预算分配仍未完成；手动门已实现（己方普通墙转门，己方通行/敌方阻挡）；命令树已有 STRATEGIC/OPERATIONAL/TACTICAL 父子层级，城市有 BUILD root，战斗计划有 STRATEGIC ATTACK root + 每轴 TACTICAL ATTACK 子命令，squad axes 读取命令目标；核心紧急时有 STRATEGIC DEFEND root + TACTICAL RETREAT 子命令；班组过半低血时有 STRATEGIC REGROUP + TACTICAL REGROUP；手动拆除/复建已实现；这些是当前 v1 的明确边界。
       </details>
@@ -929,9 +931,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     ENERGY_UPKEEP_FORT: 0.0005,
     ENERGY_BIRTH_COST: 0.8,
     ELITE_EXTRA_COST: 0.6,
-    ELITE_HP_BONUS: 2,
-    ELITE_DAMAGE_BONUS: 1,
-    ELITE_CHANCE: 0.35,
+    ELITE_HP_BONUS: 4,
+    ELITE_DAMAGE_BONUS: 2,
+    ELITE_CHANCE: 0.20,
     ELITE_SHARE: 0.35,
     MAJOR_OFFENSIVE_COST: 50,
     MAJOR_OFFENSIVE_TICKS: 1800,
@@ -1053,7 +1055,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     TURRET_CANNON_SPLASH: 1.6,
     TURRET_CANNON_HP: 18,
     SIEGE_RANGE: 3,
-    SIEGE_DAMAGE: 2,
+    SIEGE_DAMAGE: 4,
     SIEGE_COOLDOWN: 18,
     SIEGE_VISION: 12,
     REPAIR_RANGE: 60,
@@ -1064,17 +1066,17 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     PRUNE_EVERY: 30,
     SPITTER_RANGE: 3,
     SPITTER_VISION: 8,
-    SPITTER_DAMAGE: 1,
+    SPITTER_DAMAGE: 2,
     SPITTER_COOLDOWN: 16,
     SPITTER_RATE: 0.35,
     HEAVY_ARCHER_RANGE: 12,
     HEAVY_ARCHER_VISION: 18,
-    HEAVY_ARCHER_DAMAGE: 3,
-    HEAVY_ARCHER_SPLASH: 2,
+    HEAVY_ARCHER_DAMAGE: 5,
+    HEAVY_ARCHER_SPLASH: 3,
     HEAVY_ARCHER_COOLDOWN: 60,
 
-    ANIMAL_INIT: 4 * GROWTH_SCALE,
-    ANIMAL_SPAWN_EVERY: 55,
+    ANIMAL_INIT: 2 * GROWTH_SCALE,
+    ANIMAL_SPAWN_EVERY: 90,
     ANIMAL_SPAWN_MAX: 9999,
     ENGINEER_SHARE: 0.15,
     GUARD_SHARE: 0.25,
@@ -1082,13 +1084,22 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     ANIMAL_FOOD_USE: 0.0004,
     ANIMAL_STARVE_TICKS: 160,
     BOMB_RADIUS: 2,
-    BOMB_STRUCT_DMG: 3,
-    BOMB_ANIMAL_DMG: 2,
+    BOMB_STRUCT_DMG: 5,
+    BOMB_ANIMAL_DMG: 3,
+    BUG_CAP: 8,
+    BUG_SPAWN_EVERY: 90,
+    BUG_PACK: 2,
+    BUG_COST: 0.3,
+    CHAMPION_HP: 40,
+    CHAMPION_DAMAGE: 5,
+    CHAMPION_SCALE: 1.55,
+    CHAMPION_MAX: 2,
+    CHAMPION_RESPAWN: 900,
 
     NEST_HP: 10,
     NEST_EVERY: 90,
-    NEST_BROOD_RATE: 0.03 * GROWTH_SCALE,
-    NEST_SPAWN_INTERVAL: 15,
+    NEST_BROOD_RATE: 0.02 * GROWTH_SCALE,
+    NEST_SPAWN_INTERVAL: 30,
     NEST_BROOD_MAX: 2 * GROWTH_SCALE,
     NEST_CHAMBER_COST: 5,
     NEST_CHAMBER_BROOD_MAX: 3 * GROWTH_SCALE,
@@ -1098,12 +1109,13 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
 
     STRATEGY_EVERY: 180,
     WAVE_RATE: 0.0010 * GROWTH_SCALE,
-    WAVE_MAX: 8 * GROWTH_SCALE,
+    WAVE_MAX: 5 * GROWTH_SCALE,
     BRAIN_WALL_TARGET: 5,
     BRAIN_TURRET_TARGET: 2,
     CITY_WALL_RADIUS: 5,
     BRAIN_RESERVE_TARGET: 2,
     BRAIN_THINK_EVERY: 40,
+    AGGRESSIVE_PLAN_HOLD: 180,
     CITY_THINK_EVERY: 40,
     FRONT_THINK_EVERY: 40,
     BRAIN_DECISION_EPOCH: 600,
@@ -1130,17 +1142,22 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   const N = CFG.N;
   const LAND = 0, WATER = 1;
   const T_BRANCH = 0, T_LEAF = 1, T_CORE = 2, T_DEAD = 3, T_FORT = 4, T_NEST = 5;
-  const ROLE_GUARD = 0, ROLE_RAIDER = 1, ROLE_BOMBER = 2, ROLE_WORKER = 3, ROLE_CARRIER = 4, ROLE_SIEGE = 5, ROLE_ENGINEER = 6, ROLE_SPITTER = 7, ROLE_HEAVY_ARCHER = 8;
+  const ROLE_GUARD = 0, ROLE_RAIDER = 1, ROLE_BOMBER = 2, ROLE_WORKER = 3, ROLE_CARRIER = 4, ROLE_SIEGE = 5, ROLE_ENGINEER = 6, ROLE_SPITTER = 7, ROLE_HEAVY_ARCHER = 8, ROLE_BUG = 9;
   // Guard, raider, bomber, worker, carrier, siege, engineer, spitter, heavy archer.
   // Observed attrition after the first pass still concentrated on raider/siege;
   // heavy archer had low deaths, so it is left unchanged.
-  const ROLE_HP = [4, 7, 5, 1, 1, 7, 2, 5, 8];
-  const ROLE_LABEL = ["步兵", "突击兵", "爆破兵", "施工兵", "维修兵", "攻坚兵", "工程兵", "射手", "爆破射手"];
-  const ROLE_KEY = ["guard", "raider", "bomber", "worker", "carrier", "siege", "engineer", "spitter", "heavy"];
+  const ROLE_HP = [7, 10, 6, 1, 1, 11, 2, 6, 12, 5];
+  // 实验版：每个兵种有独立的近战伤害、移动间隔和体型。
+  const ROLE_MELEE_DAMAGE = [2, 3, 2, 1, 1, 3, 1, 2, 4, 2];
+  const ROLE_MOVE_EVERY = [4, 2, 3, 5, 4, 6, 4, 5, 7, 2];
+  const ROLE_SCALE_X = [1.18, 1.02, 1.20, 0.98, 0.98, 1.34, 1.02, 1.06, 1.28, 0.9];
+  const ROLE_SCALE_Y = [1.16, 1.04, 1.16, 1.00, 1.00, 1.38, 1.02, 1.10, 1.28, 0.75];
+  const ROLE_LABEL = ["步兵", "突击兵", "爆破兵", "施工兵", "维修兵", "攻坚兵", "工程兵", "射手", "爆破射手", "蠢虫"];
+  const ROLE_KEY = ["guard", "raider", "bomber", "worker", "carrier", "siege", "engineer", "spitter", "heavy", "bug"];
   const ROLE_BY_KEY = Object.freeze({
     guard: ROLE_GUARD, raider: ROLE_RAIDER, bomber: ROLE_BOMBER, worker: ROLE_WORKER,
     carrier: ROLE_CARRIER, siege: ROLE_SIEGE, engineer: ROLE_ENGINEER,
-    spitter: ROLE_SPITTER, heavy: ROLE_HEAVY_ARCHER,
+    spitter: ROLE_SPITTER, heavy: ROLE_HEAVY_ARCHER, bug: ROLE_BUG,
   });
   const ROLE_KEY_BY_ID = [];
   for (const [key, id] of Object.entries(ROLE_BY_KEY)) ROLE_KEY_BY_ID[id] = key;
@@ -1175,6 +1192,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   });
   function roleMaxHp(role) {
     return ROLE_HP[role] == null ? CFG.ANIMAL_HP : ROLE_HP[role];
+  }
+  function roleMoveEvery(a) {
+    return ROLE_MOVE_EVERY[a && a.role] || CFG.ANIMAL_MOVE_EVERY;
   }
   function animalMaxHp(a) {
     return a && a.maxHp ? a.maxHp : roleMaxHp(a ? a.role : 0);
@@ -1252,6 +1272,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         r: target.r, c: target.c, layer: target.layer == null ? LAYER_GROUND : target.layer,
         kind: target.kind || null, squad: target.squad == null ? null : target.squad,
         sector: target.sector == null ? null : target.sector,
+        via: target.via ? { r: target.via.r, c: target.via.c } : null,
       } : null,
       priority: o.priority == null ? 0 : o.priority,
       parentId: parent ? parent.id : null,
@@ -1654,8 +1675,8 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   let kills = [0, 0];
   let losses = [0, 0];
   // Diagnostic death census by role/faction; used to balance actual combat losses.
-  let roleDeaths = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-  let roleDeathsF = [[0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0]];
+  let roleDeaths = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  let roleDeathsF = [[0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0]];
   let squadRoleCache = { tick: -1, map: null };
   let effects = [];
   let eventLog = [];
@@ -2082,7 +2103,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     for (const [dr, dc] of cells) {
       const rr = wrapR(target.r + dr), cc = wrapC(target.c + dc), j = rr * N + cc;
       const dmg = suppressedDamage(a, (dr === 0 && dc === 0 ? CFG.HEAVY_ARCHER_DAMAGE : CFG.HEAVY_ARCHER_SPLASH)
-        + (squadHasMixedRoles(a) ? 1 : 0) + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0));
+        + (squadHasMixedRoles(a) ? 1 : 0) + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0) + (a.champion ? CFG.CHAMPION_DAMAGE : 0));
       for (const b of animals) {
         if (b.dead || b.faction !== ef || b.r !== rr || b.c !== cc) continue;
         b.hp -= dmg * fieldCoverFactor(b);
@@ -2568,44 +2589,53 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   function findStartPair() {
     if (startMode === "manual") {
       const clamp = (v) => Math.max(0, Math.min(N - 1, Math.round(Number(v) || 0)));
-      // Manual mode keeps both settlements on the shared row; only the two columns are independent.
-      const r = clamp(manualStart[0]);
-      const a = nearestOffRoadInRow(r, clamp(manualStart[1]));
-      const b = nearestOffRoadInRow(r, clamp(manualStart[3]));
+      // 实验版：双方 Y 独立；列仍按各自输入。
+      const rA = clamp(manualStart[0]);
+      const rB = clamp(manualStart[2]);
+      const a = nearestOffRoadInRow(rA, clamp(manualStart[1]));
+      const b = nearestOffRoadInRow(rB, clamp(manualStart[3]));
       return [a, b];
     }
-    // 左右镜像对局：双方起点同一行，列关于 N-1 对称；不再做 180° 上下对角对称。
-    // Opening separation is fixed at 40-50 cells, independent of map size.
+    // 实验版：列关于 N-1 左右镜像，但双方 Y 独立。
+    // 起点仍保持 40-50 格的环面距离，只是距离可以来自纵向。
     const minD = 40, maxD = 50;
     const mid = (N - 1) / 2;
-    const c0Min = Math.ceil(mid - maxD / 2), c0Max = Math.floor(mid - minD / 2);
     let best = null, bestScore = -Infinity, valid = 0;
-    for (let tries = 0; tries < 240; tries++) {
-      const r = Math.floor(simRng() * N);
+    for (let tries = 0; tries < 600; tries++) {
+      const rA = Math.floor(simRng() * N);
+      const rB = Math.floor(simRng() * N);
       const margin = 24;
-      if (r < margin || r > N - 1 - margin) continue;
-      // left half, mirrored across N-1
-      const c0 = c0Min + Math.floor(simRng() * Math.max(1, c0Max - c0Min + 1));
+      if (rA < margin || rA > N - 1 - margin) continue;
+      if (rB < margin || rB > N - 1 - margin) continue;
+      // 列仍取左右镜像：A 在左半，B 在右半。
+      const c0 = Math.floor(mid - simRng() * 30);
+      if (c0 < 0 || c0 >= mid) continue;
       const c1 = N - 1 - c0;
-      if (roadAt(r * N + c0) || roadAt(r * N + c1)) continue;
-      const d = torusDist(r, c0, r, c1);
+      if (roadAt(rA * N + c0) || roadAt(rB * N + c1)) continue;
+      // The full core package needs the four orthogonal turret cells, not just
+      // the center cell; otherwise a start can fail to build cores and leave no nests.
+      if (!coreSiteValid(0, rA, c0) || !coreSiteValid(1, rB, c1)) continue;
+      if (!coreTurretPackageOk(0, rA, c0) || !coreTurretPackageOk(1, rB, c1)) continue;
+      const d = torusDist(rA, c0, rB, c1);
       if (d < minD || d > maxD) continue;
       // Starting cores are scored by the same support-capacity rules as new
       // cores: enough land for energy/house/barracks/etc., not a blind roll.
-      const sa = coreSupportScore(0, r, c0, CFG.CORE_SUPPORT_RADIUS);
-      const sb = coreSupportScore(1, r, c1, CFG.CORE_SUPPORT_RADIUS);
+      const sa = coreSupportScore(0, rA, c0, CFG.CORE_SUPPORT_RADIUS);
+      const sb = coreSupportScore(1, rB, c1, CFG.CORE_SUPPORT_RADIUS);
       const supportScore = Math.min(sa.score, sb.score);
       valid++;
       if (!best || supportScore > bestScore) {
-        best = [{ r, c: c0 }, { r, c: c1 }];
+        best = [{ r: rA, c: c0 }, { r: rB, c: c1 }];
         bestScore = supportScore;
       }
       if (valid >= 32) break;
     }
     if (best) return best;
-    // fallback keeps same row, mirror, and scaled distance
-    const fr = Math.floor(N / 2) - 8;
-    return [{ r: fr, c: c0Min }, { r: fr, c: N - 1 - c0Min }];
+    // fallback also puts the two sides on different rows, mirror columns, distance ~48.
+    const frA = Math.floor(N / 2) - 8;
+    const frB = Math.floor(N / 2) + 8;
+    const fc0 = Math.floor(mid - 22);
+    return [{ r: frA, c: fc0 }, { r: frB, c: N - 1 - fc0 }];
   }
 
   function addEffect(r, c, kind, faction, ttl, label) {
@@ -5472,11 +5502,111 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       + (salt + 1) * 37.719 + (f + 1) * 61.317) * 43758.5453;
     return x - Math.floor(x);
   }
+  // 实验版：更激进的用兵。目标评分会看敌方防守密度；进攻/游击会分出
+  // 佯攻队和后路突袭队，并让突袭队先走一条偏离直路的侧翼 via。
+  function targetDefense(f, r, c) {
+    const b = brains[f];
+    const fp = b && b.frontProfiles;
+    if (!fp || !fp.sectors) return 0;
+    const sec = fp.sectors[horizonSectorOf(r, c)];
+    if (!sec) return 0;
+    return (sec.enemyCombat || 0) * 0.8 + (sec.enemyStructures || 0) * 0.25;
+  }
+  function nearestEmptyLand(r, c) {
+    for (let rad = 0; rad <= 12; rad++) {
+      for (let dr = -rad; dr <= rad; dr++) for (let dc = -rad; dc <= rad; dc++) {
+        if (Math.max(Math.abs(dr), Math.abs(dc)) !== rad) continue;
+        const rr = wrapR(r + dr), cc = wrapC(c + dc), j = rr * N + cc;
+        if (terrain[j] === LAND && !roadAt(j) && cellAt(j) === 0) return { r: rr, c: cc };
+      }
+    }
+    return null;
+  }
+  function flankPointFor(f, target) {
+    const b = brains[f];
+    if (!b || !target) return null;
+    const cr = Math.floor(b.core / N), cc = b.core % N;
+    const dr = torusDelta(cr, target.r), dc = torusDelta(cc, target.c);
+    const dist = Math.hypot(dr, dc);
+    if (dist < 12) return null;
+    const side0 = target.raid ? 1 : -1;
+    for (const side of [side0, -side0]) {
+      const px = -dc / dist, py = dr / dist;
+      const vr = wrapR(Math.round(cr + dr * 0.62 + px * dist * 0.38 * side));
+      const vc = wrapC(Math.round(cc + dc * 0.62 + py * dist * 0.38 * side));
+      if (torusDist(vr, vc, target.r, target.c) < 4) continue;
+      if (torusDist(vr, vc, cr, cc) < 4) continue;
+      return { r: vr, c: vc, kind: "flank" };
+    }
+    return null;
+  }
+  function pickRaidTarget(f, primary) {
+    const b = brains[f];
+    if (!b) return null;
+    const ef = 1 - f;
+    const cr = Math.floor(b.core / N), cc = b.core % N;
+    let best = null, bestScore = -Infinity;
+    for (const st of structures) {
+      if (!st || st.dead || st.f !== ef) continue;
+      if (!["energy", "workshop", "barracks", "house", "cannon", "turret", "field-cover", "field-barracks"].includes(st.kind)) continue;
+      const r = st.anchor.r, c = st.anchor.c;
+      if (primary && primary.i === r * N + c) continue;
+      const defense = targetDefense(f, r, c);
+      const value = st.kind === "energy" || st.kind === "barracks" ? 3
+        : st.kind === "workshop" ? 2.5 : st.kind === "house" ? 2
+          : st.kind === "cannon" ? 1.5 : st.kind === "field-barracks" ? 1.2 : 1;
+      // Prefer low-defense economy, even if it is far from the main target.
+      const score = -value * 1.6 + defense * 1.4 - torusDist(cr, cc, r, c) * 0.25;
+      if (score > bestScore) {
+        bestScore = score;
+        best = { r, c, i: r * N + c, kind: st.kind, value, raid: true };
+      }
+    }
+    return best;
+  }
+  function pickFeintTarget(f, primary, raid) {
+    const b = brains[f];
+    if (!b) return null;
+    const ef = 1 - f;
+    const cr = Math.floor(b.core / N), cc = b.core % N;
+    let best = null, bestScore = -Infinity;
+    const consider = (r, c, kind, value, i) => {
+      if (primary && primary.i === i) return;
+      if (raid && raid.i === i) return;
+      const defense = targetDefense(f, r, c);
+      const score = value + defense * 1.6 - torusDist(cr, cc, r, c) * 0.10;
+      if (score > bestScore) {
+        bestScore = score;
+        best = { r, c, i, kind, value, feint: true };
+      }
+    };
+    for (const ci of ownCore(ef)) consider(Math.floor(ci / N), ci % N, "core", 12, ci);
+    for (const n of nests) if (n && !n.dead && n.f === ef) consider(n.r, n.c, "nest", 9, n.r * N + n.c);
+    for (const st of structures) {
+      if (!st || st.dead || st.f !== ef) continue;
+      const value = st.kind === "energy" || st.kind === "barracks" ? 3 : st.kind === "workshop" ? 2.5 : 2;
+      consider(st.anchor.r, st.anchor.c, st.kind, value, st.anchor.r * N + st.anchor.c);
+    }
+    return best;
+  }
+  function withFlankVia(a, target) {
+    if (!target || !target.via) return target;
+    if (!a || a.r == null || a.c == null) return target;
+    const key = target.via.r + ":" + target.via.c + ":" + target.r + ":" + target.c;
+    if (a.flankViaDone && a.flankViaKey === key) return target;
+    if (torusDist(a.r, a.c, target.via.r, target.via.c) <= 4) {
+      a.flankViaDone = true;
+      a.flankViaKey = key;
+      return target;
+    }
+    return { r: target.via.r, c: target.via.c, kind: "flank" };
+  }
   function pickWarTarget(f, avoidTarget, onlyCore) {
     const b = brains[f];
     if (!b || b.core < 0) return null;
     const cr = Math.floor(b.core / N), cc = b.core % N;
     const ef = 1 - f;
+    const aggressive = strategy[f] === "attack" || strategy[f] === "guerrilla";
     let best = null, bestScore = Infinity;
     for (let i = 0; i < N * N; i++) {
       const v = cellAt(i);
@@ -5506,8 +5636,15 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         const rr = wrapR(r + dr), c2 = wrapC(c + dc);
         if (cellAt(rr * N + c2) === cellOf(ef, T_FORT)) forts++;
       }
-      let score = dist + forts * 0.18 + (ty === T_CORE && hp[i] < CFG.CORE_HP ? -1.5 : 0) - value
+      const defense = aggressive ? targetDefense(f, r, c) : 0;
+      let score = dist * (aggressive ? 0.55 : 1) + forts * (aggressive ? 0.22 : 0.18)
+        + (ty === T_CORE && hp[i] < CFG.CORE_HP ? -1.5 : 0) - value
+        + defense * (aggressive ? 0.9 : 0)
         + (brainNoise(f, i) - 0.5) * ((brainGenes[geneSource(f)] || DEFAULT_BRAIN_GENES).decisionNoise || 0.8);
+      if (aggressive) {
+        if (ty === T_CORE) score -= 8;
+        else if (ty === T_NEST) score -= 4;
+      }
       const held = b.battle && b.battle.target;
       if (held && held.r === r && held.c === c) score -= 1.5;
       if (b.lastOffensiveResult && b.lastOffensiveResult.target
@@ -5540,6 +5677,20 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     const b = brains[f];
     if (!b || b.core < 0) return null;
     const prev = b.battle;
+    let aggressivePlan = false;
+    // Hold an aggressive plan for a while so the three squads do not chase a new
+    // target/via every 40 ticks. Only rebuild early if the target is gone.
+    if (prev && prev.aggressive && prev.target && prev.axes
+        && (strategy[f] === "attack" || strategy[f] === "guerrilla")
+        && !prev.stalled && !(b.majorOffensive && t < b.majorOffensive.until)
+        && t - prev.at < CFG.AGGRESSIVE_PLAN_HOLD) {
+      const pc = cellAt(prev.target.i);
+      if (pc && facOf(pc) === 1 - f) {
+        const held = { ...prev, targetHp: hp[prev.target.i], thinkTank: b.thinkTankPlan || null };
+        ensureBattleCommands(f, held);
+        return held;
+      }
+    }
     let target = pickWarTarget(f);
     if (!target) return null;
     if (b.majorOffensive && t < b.majorOffensive.until) {
@@ -5604,13 +5755,27 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     if (strategy[f] === "attack" && !majorActive && !ttAxes && axes.length >= 2) {
       axes = [{ ...axes[0] }, { ...axes[0] }, { ...(axes[1] || axes[0]) }];
     }
+    // 激进实验版：进攻/游击不再把三队都压在同一目标。主队打薄弱目标，
+    // 一队佯攻高价值/高防目标吸走守军，另一队绕侧翼去拆后方经济。
+    if ((strategy[f] === "attack" || strategy[f] === "guerrilla") && !majorActive) {
+      const raid = pickRaidTarget(f, target);
+      const feint = pickFeintTarget(f, target, raid);
+      if (raid && feint) {
+        aggressivePlan = true;
+        axes = [
+          { r: target.r, c: target.c, kind: target.kind || "core" },
+          { r: feint.r, c: feint.c, kind: feint.kind || "feint", via: flankPointFor(f, feint) },
+          { r: raid.r, c: raid.c, kind: raid.kind || "raid", via: flankPointFor(f, raid) },
+        ];
+      }
+    }
     // A major offensive is the explicit concentration option: all three squads
     // converge on the same core instead of splitting over perimeter axes.
     if (majorActive) {
       axes = [0, 1, 2].map(() => ({ r: target.r, c: target.c, kind: "core" }));
     }
     const plan = { target, axes, squads: 3, at: t, targetHp: hp[target.i], targetAt, stalled,
-      thinkTank: b.thinkTankPlan || null };
+      aggressive: aggressivePlan, thinkTank: b.thinkTankPlan || null };
     ensureBattleCommands(f, plan);
     ensureRetreatCommands(f);
     ensureRegroupCommands(f);
@@ -5621,7 +5786,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     if (!b || !plan || !plan.target) return;
     const axes = plan.axes || [];
     const signature = [plan.target.r, plan.target.c, plan.target.kind || "core",
-      axes.map(a => [a.r, a.c, a.kind || ""].join(",")).join(";")].join("|");
+      axes.map(a => [a.r, a.c, a.kind || "", a.via ? (a.via.r + "," + a.via.c) : ""].join(",")).join(";")].join("|");
     if (b.battleCommandSig === signature && b.battleCommands && b.battleCommands.length === axes.length
         && b.battleCommandRoot && (b.battleCommandRoot.status === "issued" || b.battleCommandRoot.status === "active")) {
       return;
@@ -5703,25 +5868,26 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   }
   function battleAxisFor(a) {
     const b = brains[a.faction];
+    const aggressivePlan = !!(b && b.battle && b.battle.aggressive);
     if (b && b.battleCommands && b.battleCommands.length) {
-      if (a.frontSector != null) {
+      if (!aggressivePlan && a.frontSector != null) {
         const frontCmd = b.battleCommands.find(c => c.target
           && horizonSectorOf(c.target.r, c.target.c) === a.frontSector);
-        if (frontCmd) return frontCmd.target;
+        if (frontCmd) return withFlankVia(a, frontCmd.target);
         const local = frontCommandFor(a.faction, a.frontSector);
-        if (local) return local;
+        if (local) return withFlankVia(a, local);
       }
       const idx = (a.squad == null ? a.id : a.squad) % b.battleCommands.length;
       const cmd = b.battleCommands[idx];
-      if (cmd && cmd.target) return cmd.target;
+      if (cmd && cmd.target) return withFlankVia(a, cmd.target);
     }
-    if (a.frontSector != null) {
+    if (!aggressivePlan && a.frontSector != null) {
       const local = frontCommandFor(a.faction, a.frontSector);
-      if (local) return local;
+      if (local) return withFlankVia(a, local);
     }
     const plan = b.battle;
     if (!plan || !plan.axes || !plan.axes.length) return null;
-    return plan.axes[(a.squad == null ? a.id : a.squad) % plan.axes.length];
+    return withFlankVia(a, plan.axes[(a.squad == null ? a.id : a.squad) % plan.axes.length]);
   }
   function battleGoalFor(a) {
     const b = brains[a.faction];
@@ -5738,6 +5904,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     const plan = b ? b.battle : null;
     if (!plan || !plan.target) return null;
     const axis = battleAxisFor(a);
+    if (axis && axis.kind === "flank") return { r: axis.r, c: axis.c, axis: true };
     if (axis && axis.kind === "breach" && cellAt(axis.r * N + axis.c) === cellOf(1 - a.faction, T_FORT)) {
       return { r: axis.r, c: axis.c, axis: true };
     }
@@ -7958,6 +8125,54 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     if (!cityEnergyAffordable(f, nest.r, nest.c, CFG.ENERGY_BIRTH_COST + CFG.ELITE_EXTRA_COST, reserve)) return false;
     return plantCoin(f, nest.r, nest.c, null, 54) < CFG.ELITE_CHANCE;
   }
+  function spawnBugPack(f, nest) {
+    if (!nest || inPeace()) return 0;
+    let bugCount = 0;
+    for (const a of animals) if (!a.dead && a.faction === f && a.role === ROLE_BUG) bugCount++;
+    const taken = new Set();
+    for (const a of animals) if (!a.dead && a.faction === f) taken.add(a.r * N + a.c);
+    let made = 0;
+    for (let k = 0; k < CFG.BUG_PACK && bugCount < CFG.BUG_CAP; k++) {
+      const spot = battleCellNear({ r: nest.r, c: nest.c }, taken, 12);
+      if (!spot) break;
+      taken.add(spot.i);
+      if (!cityEnergyAffordable(f, nest.r, nest.c, CFG.BUG_COST, 0)) break;
+      spendCityEnergy(f, nest.r, nest.c, CFG.BUG_COST, 0, "bug-birth");
+      const id = ++animalSeq;
+      animals.push({
+        id, squad: null, frontSector: null, faction: f, home: nest.id, r: spot.r, c: spot.c,
+        role: ROLE_BUG, layer: LAYER_GROUND, task: null, buildJob: null, repairJob: null,
+        ai: newUnitAI(ROLE_BUG), moveFromR: spot.r, moveFromC: spot.c, moveAt: t,
+        restSpot: null, restUntil: 0, restStage: null, resting: false, frontRecall: false,
+        lastProgressAt: t, idleSince: 0, age: 0, elite: false, champion: false,
+        maxHp: roleMaxHp(ROLE_BUG), hp: roleMaxHp(ROLE_BUG), angle: plantCoin(f, spot.r, spot.c, null, 29) * Math.PI * 2,
+        out: 0, nextShot: 0, nextRepair: 0, dead: false,
+      });
+      bugCount++; made++;
+    }
+    return made;
+  }
+  function spawnChampion(f) {
+    const nest = nests.find(n => n.f === f && n.royal) || nests.find(n => n.f === f);
+    if (!nest) return false;
+    const taken = new Set();
+    for (const a of animals) if (!a.dead && a.faction === f) taken.add(a.r * N + a.c);
+    const spot = battleCellNear({ r: nest.r, c: nest.c }, taken, 14);
+    if (!spot) return false;
+    const role = ROLE_SIEGE;
+    const id = ++animalSeq;
+    animals.push({
+      id, squad: 0, frontSector: null, faction: f, home: nest.id, r: spot.r, c: spot.c,
+      role, layer: LAYER_GROUND, task: null, buildJob: null, repairJob: null,
+      ai: newUnitAI(role), moveFromR: spot.r, moveFromC: spot.c, moveAt: t,
+      restSpot: null, restUntil: 0, restStage: null, resting: false, frontRecall: false,
+      lastProgressAt: t, idleSince: 0, age: 0, elite: false, champion: true,
+      maxHp: roleMaxHp(role) + CFG.CHAMPION_HP, hp: roleMaxHp(role) + CFG.CHAMPION_HP,
+      angle: plantCoin(f, spot.r, spot.c, null, 30) * Math.PI * 2,
+      out: 0, nextShot: 0, nextRepair: 0, dead: false,
+    });
+    return true;
+  }
   function spawnAnimal(f, free, forcedRole, forcedNest, bypassCap, forcedSquad, forcedElite) {
     if (!free) {
       if (!bypassCap && countAnimals(f) >= animalCap(f)) return false;
@@ -7996,8 +8211,18 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       const id = ++animalSeq;
       if (frontPool && isCombatRole(role)) frontPool.productionBudget.spent += birthCost;
       const frontSector = productionSector != null ? productionSector : assignFrontSector(f, role);
+      const aggressiveBirth = !!(brains[f] && brains[f].battle && brains[f].battle.aggressive);
+      let squad = forcedSquad;
+      if (squad == null) {
+        if (aggressiveBirth) {
+          const m = id % 5;
+          squad = m < 3 ? 0 : m === 3 ? 1 : 2;
+        } else {
+          squad = id % 3;
+        }
+      }
       animals.push({
-        id, squad: forcedSquad == null ? id % 3 : forcedSquad, frontSector,
+        id, squad, frontSector,
         faction: f, home: nest.id, r: spot.r, c: spot.c, role, layer: LAYER_GROUND, task: null, buildJob: null, repairJob: null,
         ai: newUnitAI(role),
         moveFromR: spot.r, moveFromC: spot.c, moveAt: t, restSpot: null, restUntil: 0, restStage: null, resting: false, frontRecall: false,
@@ -8059,6 +8284,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
           else if (ty === T_LEAF) sc = a.role === ROLE_RAIDER ? 6 : 4;
           else if (ty === T_FORT) sc = a.role === ROLE_RAIDER ? 7 : 6;
         }
+        if (a.role === ROLE_BUG && (ty === T_BRANCH || ty === T_LEAF)) sc = 0;
         if (sc) targets.push({ kind: "cell", i: j, score: sc });
       }
       for (const b of animals) {
@@ -8080,8 +8306,9 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       detonateBomber(a);
       return true;
     }
-    const dmg = suppressedDamage(a, 1 + (squadHasMixedRoles(a) ? 1 : 0)
-      + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0));
+    const dmg = suppressedDamage(a, (ROLE_MELEE_DAMAGE[a.role] || 1)
+      + (squadHasMixedRoles(a) ? 1 : 0)
+      + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0) + (a.champion ? CFG.CHAMPION_DAMAGE : 0));
     if (tgt.kind === "animal") {
       const b = tgt.b;
       b.hp -= dmg * fieldCoverFactor(b);
@@ -8423,21 +8650,35 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
   }
   function evadeStepFor(a, homeNest) {
     if (!a || a.dead) return null;
-    const recent = t - (a.lastHitAt == null ? -99999 : a.lastHitAt) <= 18;
     const maxHp = typeof animalMaxHp === "function" ? animalMaxHp(a) : 4;
-    const low = a.hp <= maxHp * 0.35;
-    const ranged = a.role === ROLE_SPITTER || a.role === ROLE_HEAVY_ARCHER || a.role === ROLE_SIEGE;
+    const low = a.hp <= maxHp * 0.45;
+    // Healthy units hold the line; only wounded units retreat, so they do not
+    // step away and back on every hit.
+    if (!low) return null;
+    const recent = t - (a.lastHitAt == null ? -99999 : a.lastHitAt) <= 18;
+    const committed = a.evadeCommitUntil && t < a.evadeCommitUntil;
     let threat = a.lastHitFrom || null;
     if (!threat) {
       const e = nearestEnemyAnimalLocal(a.faction, a.r, a.c, 5);
       if (e) threat = e;
     }
+    if (!threat) {
+      const c = nearestEnemyCannonFor(a.faction, a.r, a.c, CFG.TURRET_CANNON_RANGE + 1);
+      if (c) threat = c;
+    }
+    if (!threat) {
+      let bestT = null, bd = CFG.TURRET_RANGE + 1;
+      for (const s of structures) {
+        if (s.dead || s.f === a.faction || s.kind !== "turret") continue;
+        const d = torusDist(a.r, a.c, s.anchor.r, s.anchor.c);
+        if (d < bd) { bd = d; bestT = { r: s.anchor.r, c: s.anchor.c, faction: s.f }; }
+      }
+      if (bestT) threat = bestT;
+    }
     if (!threat) return null;
     const dNow = torusDist(a.r, a.c, threat.r, threat.c);
-    // A low-HP unit must not keep fleeing a stale, far-away hit source forever.
-    // It only keeps evading while the threat is still close; otherwise it
-    // returns to its normal attack/defend task.
-    if (!recent && !(low && dNow <= 8)) return null;
+    // A wounded unit must not keep fleeing a stale, far-away hit source forever.
+    if (!recent && dNow > 8 && !committed) return null;
     if (a.nextEvadeAt && t < a.nextEvadeAt) return null;
     let best = null, bestScore = -Infinity;
     for (let d = 0; d < 8; d++) {
@@ -8453,10 +8694,54 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     }
     if (!best || best.dEnemy <= dNow + 0.01) return null;
     a.nextEvadeAt = t + (low ? 6 : 10);
+    a.evadeCommitUntil = t + 40;
     return best;
+  }
+  function bugTargetFor(a) {
+    const ef = 1 - a.faction;
+    let best = null, bestD = Infinity;
+    const consider = (r, c) => {
+      const d = torusDist(a.r, a.c, r, c);
+      if (d < bestD) { bestD = d; best = { r, c }; }
+    };
+    for (const ci of ownCore(ef)) consider(Math.floor(ci / N), ci % N);
+    if (!best) for (const n of nests) if (n.f === ef) consider(n.r, n.c);
+    if (!best) for (const st of structures) if (st.f === ef && !st.dead) consider(st.anchor.r, st.anchor.c);
+    if (!best) for (const b of animals) if (!b.dead && b.faction === ef && b.layer === a.layer) consider(b.r, b.c);
+    return best;
+  }
+  function moveBug(a) {
+    if (a.dead || inPeace()) return;
+    if (animalAttack(a)) return;
+    const target = bugTargetFor(a);
+    if (!target) return;
+    const dr = torusDelta(a.r, target.r), dc = torusDelta(a.c, target.c);
+    const sr = Math.sign(dr), sc = Math.sign(dc);
+    const options = [];
+    if (sr && sc) options.push([sr, sc]);
+    if (Math.abs(dr) >= Math.abs(dc)) {
+      if (sr) options.push([sr, 0]);
+      if (sc) options.push([0, sc]);
+    } else {
+      if (sc) options.push([0, sc]);
+      if (sr) options.push([sr, 0]);
+    }
+    for (const [stepR, stepC] of options) {
+      const rr = wrapR(a.r + stepR), cc = wrapC(a.c + stepC), j = rr * N + cc;
+      const v = cellAt(j), ty = typeOf(v);
+      if (terrain[j] !== LAND || (v !== 0 && ty !== T_BRANCH && ty !== T_LEAF)) continue;
+      let occupied = false;
+      for (const b of animals) if (!b.dead && b !== a && b.r === rr && b.c === cc) { occupied = true; break; }
+      if (occupied) continue;
+      const oldR = a.r, oldC = a.c;
+      a.r = rr; a.c = cc; a.moveFromR = oldR; a.moveFromC = oldC; a.moveAt = t;
+      a.angle = Math.atan2(stepR, stepC); a.resting = false;
+      return;
+    }
   }
   function moveAnimal(a) {
     if (a.dead) return;
+    if (a.role === ROLE_BUG) { moveBug(a); return; }
     a.resting = false;
     if (a.task && a.task.type === "idle") a.task = null;
     const homeNest = nests.find(n => n.id === a.home);
@@ -8523,7 +8808,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
             a.nextShot = t + CFG.SIEGE_COOLDOWN;
             markUnitProgress(a);
             const siegeDmg = suppressedDamage(a, CFG.SIEGE_DAMAGE
-              + (squadHasMixedRoles(a) ? 1 : 0) + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0));
+              + (squadHasMixedRoles(a) ? 1 : 0) + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0) + (a.champion ? CFG.CHAMPION_DAMAGE : 0));
             hp[tgt.i] -= siegeDmg;
             emitCellAttackSignal(1 - a.faction, tgt.i, a, siegeDmg);
             shots.push({ f: a.faction, r: a.r, c: a.c, tr: tgt.r, tc: tgt.c, age: 0, ttl: 9, kind: "siege" });
@@ -8636,7 +8921,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
             markUnitProgress(a);
             const blocked = rangedLineBlocked(a.faction, a.r, a.c, tgt);
             const spitDmg = suppressedDamage(a, CFG.SPITTER_DAMAGE
-              + (squadHasMixedRoles(a) ? 1 : 0) + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0));
+              + (squadHasMixedRoles(a) ? 1 : 0) + (a.elite ? CFG.ELITE_DAMAGE_BONUS : 0) + (a.champion ? CFG.CHAMPION_DAMAGE : 0));
             markAnimalHit(tgt, a, "spit");
             markSuppressed(tgt, 30);
             shots.push({ f: a.faction, r: a.r, c: a.c, tr: tgt.r, tc: tgt.c, age: 0, ttl: 14, kind: "arrow" });
@@ -8684,7 +8969,15 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       } else if (a.patrolDuty) {
         goal = patrolDutyPoint(a);
       } else if (a.garrisonDuty) {
-        goal = garrisonDutyPoint(a) || (homeNest ? patrolNear(a, homeNest, 2) : null);
+        goal = garrisonDutyPoint(a);
+        if (!goal) {
+          const gs = structures[a.garrisonDuty.structureId];
+          // A null garrison point normally means "already resting at the post".
+          // Only fall back home when the guarded structure is actually gone;
+          // falling back home on every resting tick made guards swap between
+          // their post rest spot and a home rest spot every few ticks.
+          if (!gs || gs.dead) goal = homeNest ? patrolNear(a, homeNest, 2) : null;
+        }
       } else if (homeIsRoyal && br.online) {
         const mc = br.core >= 0 ? { r: Math.floor(br.core / N), c: br.core % N } : null;
         if (!br.reserveReleased) {
@@ -10332,9 +10625,13 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       }
     }
   }
-  function moveAnimals() {
+  function moveAnimals(now) {
     for (const f of factionOrder(CFG.ANIMAL_MOVE_EVERY)) {
-      for (const a of animals) if (!a.dead && a.faction === f) moveAnimal(a);
+      for (const a of animals) {
+        if (a.dead || a.faction !== f) continue;
+        if (now % roleMoveEvery(a) !== 0) continue;
+        moveAnimal(a);
+      }
     }
   }
 
@@ -10392,14 +10689,12 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     return buildCorePackage(f, r, c, newIndividualGene(), CFG.SAP_INIT);
   }
   function seedMirrorExtraPair(off, pair) {
-    // Extra starting cores must be exact horizontal mirrors. nearestOffRoadLand
-    // is asymmetric at road tie-breaks, so scan a mirrored pair and place both
-    // or neither; one side must not begin with a different core layout.
+    // 实验版：双方起点 Y 可不同，额外核心分别跟随各自起点，不再强行共用一行。
     for (let rad = 0; rad <= 8; rad++) {
       for (let dr = -rad; dr <= rad; dr++) for (let dc = -rad; dc <= rad; dc++) {
         if (Math.max(Math.abs(dr), Math.abs(dc)) !== rad) continue;
         const r0 = wrapR(pair[0].r + off + dr), c0 = wrapC(pair[0].c + dc);
-        const r1 = r0, c1 = wrapC(N - 1 - c0);
+        const r1 = wrapR(pair[1].r + off + dr), c1 = wrapC(pair[1].c + dc);
         if (!starterCoreSpotFree(0, r0, c0) || !starterCoreSpotFree(1, r1, c1)) continue;
         placeStarterCore(0, r0, c0);
         placeStarterCore(1, r1, c1);
@@ -10600,8 +10895,8 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     worldState = null; stateHistory = []; worldEvents = []; worldEventSeq = 0; manualLastDemolished = [null, null]; resetEnergyLedger();
     playerActionFeedback.length = 0;
     actionEvents.length = 0;
-    roleDeaths = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-    roleDeathsF = [[0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0]];
+    roleDeaths = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    roleDeathsF = [[0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0]];
     squadRoleCache.tick = -1; squadRoleCache.map = null;
     effects = []; eventLog = []; majorEvents = [];
     t = 0;
@@ -10634,6 +10929,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     updateBrain();
     for (let f = 0; f < 2; f++) {
       for (let k = 0; k < CFG.ANIMAL_INIT; k++) spawnAnimal(f, true, k % 3);
+      for (let k = 0; k < CFG.CHAMPION_MAX; k++) spawnChampion(f);
     }
     prevCoreCount = [ownCore(0).length, ownCore(1).length];
     refreshWorldState(true);
@@ -10949,11 +11245,11 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     if (ed <= (bg.raidRange || 28) && q.mode !== "defend") mul(ROLE_RAIDER, 1.15);
 
     if (q.mode === "attack") {
-      mul(ROLE_RAIDER, 1.25); mul(ROLE_BOMBER, 1.2); mul(ROLE_SIEGE, 1.15);
-      mul(ROLE_GUARD, 0.85); mul(ROLE_ENGINEER, 0.9);
+      mul(ROLE_RAIDER, 1.5); mul(ROLE_BOMBER, 1.45); mul(ROLE_SIEGE, 1.2);
+      mul(ROLE_GUARD, 0.75); mul(ROLE_ENGINEER, 0.85);
     } else if (q.mode === "guerrilla") {
-      mul(ROLE_RAIDER, 1.3); mul(ROLE_BOMBER, 1.2); mul(ROLE_SPITTER, 1.15);
-      mul(ROLE_SIEGE, 0.8); mul(ROLE_HEAVY_ARCHER, 0.9);
+      mul(ROLE_RAIDER, 1.6); mul(ROLE_BOMBER, 1.45); mul(ROLE_SPITTER, 1.2);
+      mul(ROLE_SIEGE, 0.7); mul(ROLE_HEAVY_ARCHER, 0.85);
     } else if (q.mode === "defend") {
       mul(ROLE_GUARD, 1.15); mul(ROLE_SPITTER, 1.2); mul(ROLE_HEAVY_ARCHER, 1.2);
       mul(ROLE_RAIDER, 0.85); mul(ROLE_BOMBER, 0.85); mul(ROLE_SIEGE, 0.8);
@@ -12375,7 +12671,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         if (second) axes.push({ kind: second.kind, r: second.r, c: second.c });
         if (core) axes.push({ kind: "core", r: core.r, c: core.c });
         b.thinkTankPlan = tt.plan;
-        if (b && b.battle && !(b.majorOffensive && t < b.majorOffensive.until)) {
+        if (b && b.battle && !b.battle.aggressive && !(b.majorOffensive && t < b.majorOffensive.until)) {
           b.battle.axes = axes.slice(0, 3);
           b.battle.thinkTank = tt.plan;
         }
@@ -12552,6 +12848,19 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         if (!nest.spawned) {
           nest.spawned = true;
           notify((nest.f ? "赤枫" : "青栎") + "的工厂首次出厂", "colony", nest.f);
+        }
+      }
+    }
+    if (t % CFG.BUG_SPAWN_EVERY === 0) {
+      for (const f of [0, 1]) {
+        const nest = nests.find(n => n.f === f && n.royal) || nests.find(n => n.f === f);
+        if (nest) spawnBugPack(f, nest);
+      }
+    }
+    if (t > 0 && t % CFG.CHAMPION_RESPAWN === 0) {
+      for (const f of [0, 1]) {
+        while (animals.filter(a => !a.dead && a.faction === f && a.champion).length < CFG.CHAMPION_MAX) {
+          if (!spawnChampion(f)) break;
         }
       }
     }
@@ -12904,7 +13213,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       const order = (Math.floor(t / CFG.ROOT_EVERY) % 2) ? [1, 0] : [0, 1];
       for (const f of order) { spawnRootTips(f); growRoots(f); }
     }
-    if (t % CFG.ANIMAL_MOVE_EVERY === 0) moveAnimals();
+    moveAnimals(t);
     ageAnimals();
     updateFieldStructures();
     updateOccupation();
@@ -13173,6 +13482,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       else {
         const a = labAnimal(0, ROLE_GUARD, spot.r, spot.c, home);
         const threat = { r: spot.r, c: spot.c + 1, faction: 1 };
+        a.hp = Math.max(1, roleMaxHp(ROLE_GUARD) * 0.3);
         a.lastHitAt = t; a.lastHitFrom = threat;
         const before = torusDist(a.r, a.c, threat.r, threat.c);
         const ev = evadeStepFor(a, home);
@@ -13365,7 +13675,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     }
 
     // All visible unit labels describe human soldiers, not old insect/animal castes.
-    rec("human-labels", ROLE_LABEL.length === 9 && !/[蚁动物巢弓]/.test(ROLE_LABEL.join("")), { labels: ROLE_LABEL.slice() });
+    rec("human-labels", ROLE_LABEL.length === 10 && ROLE_LABEL[ROLE_BUG] === "蠢虫" && !/[蚁动物巢弓]/.test(ROLE_LABEL.slice(0, 9).join("")), { labels: ROLE_LABEL.slice() });
 
     // During peace, offensive roles are not mobilized; defensive/support roles still are.
     labReset();
@@ -14927,7 +15237,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     {
       const plan = buildCityPlan(0, cityBrains[0][0]);
       rec("global-scale", GROWTH_SCALE >= 2 && CFG.ENERGY_CAP >= 200 && energyCapFor(0) >= 200
-        && CFG.NEST_BROOD_RATE >= 0.06 && CFG.WAVE_MAX >= 16
+        && CFG.NEST_BROOD_RATE >= 0.04 && CFG.WAVE_MAX >= 10
         && plan.targetAnimalCap >= 20 && plan.defense.turrets >= 4
         && plan.defense.cannons >= 4, {
         scale: GROWTH_SCALE, energyCap: CFG.ENERGY_CAP, broodRate: CFG.NEST_BROOD_RATE,
@@ -15829,7 +16139,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       });
     }
 
-    // Start layout: both settlements must share one row and mirror left/right.
+    // 实验版起点：列左右镜像、距离 40-50；双方 Y 可不同。
     {
       const savedMode = startMode;
       startMode = "random";
@@ -15838,17 +16148,17 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         const p = findStartPair();
         const d = torusDist(p[0].r, p[0].c, p[1].r, p[1].c);
         detail = { a: p[0], b: p[1], distance: d };
-        if (p[0].r !== p[1].r || p[0].c >= p[1].c || p[0].c + p[1].c !== N - 1 || d < 40 || d > 50) { ok = false; break; }
+        if (p[0].c >= p[1].c || p[0].c + p[1].c !== N - 1 || d < 40 || d > 50) { ok = false; break; }
       }
       startMode = savedMode;
       const savedManual = manualStart.slice();
       manualStart = [52, 32, 70, 87];
       startMode = "manual";
       const mp = findStartPair();
-      const manualSameRow = mp[0].r === mp[1].r;
+      const manualDifferentRows = mp[0].r !== mp[1].r;
       manualStart = savedManual;
       startMode = savedMode;
-      rec("start-layout", ok && manualSameRow, { random: detail, manual: { a: mp[0], b: mp[1], sameRow: manualSameRow } });
+      rec("start-layout", ok && manualDifferentRows, { random: detail, manual: { a: mp[0], b: mp[1], differentRows: manualDifferentRows } });
     }
 
     // A target whose core has not lost HP for a full decision epoch is re-scored.
@@ -16911,7 +17221,53 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
       getKills: () => kills,
       getLosses: () => losses,
       getRoleDeaths: () => ({ total: roleDeaths.slice(), byFaction: roleDeathsF.map(a => a.slice()) }),
+      getCreatureProbe: () => ({
+        bugs: animals.filter(a => !a.dead && a.role === ROLE_BUG).map(a => ({ f: a.faction, r: a.r, c: a.c })),
+        champions: animals.filter(a => !a.dead && a.champion).map(a => ({ f: a.faction, role: a.role, hp: a.hp, maxHp: a.maxHp, r: a.r, c: a.c })),
+        soldiers: animals.filter(a => !a.dead && a.role !== ROLE_BUG && !a.champion).length,
+      }),
       getStrategy: () => strategy,
+      getAggressiveProbe: () => [0, 1].map(f => {
+        const target = brains[f].battle ? brains[f].battle.target : null;
+        const raid = pickRaidTarget(f, target);
+        const feint = pickFeintTarget(f, target, raid);
+        return {
+          strategy: strategy[f], target, raid, feint,
+          flankRaid: raid ? flankPointFor(f, raid) : null,
+          flankFeint: feint ? flankPointFor(f, feint) : null,
+        };
+      }),
+      getAggressivePlan: () => [0, 1].map(f => {
+        const p = buildBattlePlan(f);
+        return p ? { target: p.target, axes: p.axes } : null;
+      }),
+      getViaLatchProbe: () => [0, 1].map(f => {
+        const p = buildBattlePlan(f);
+        if (p) brains[f].battle = p;
+        const via = p && p.axes && p.axes[1] && p.axes[1].via;
+        if (!via) return { f, noVia: true, aggressive: !!(p && p.aggressive) };
+        const u = { faction: f, squad: 1, id: 9010 + f, frontSector: 0, r: via.r, c: via.c };
+        const near = battleAxisFor(u);
+        u.r = wrapR(via.r + 12); u.c = wrapC(via.c + 12);
+        const far = battleAxisFor(u);
+        return {
+          f, aggressive: !!(p && p.aggressive), via,
+          near: { r: near.r, c: near.c, kind: near.kind },
+          far: { r: far.r, c: far.c, kind: far.kind },
+          latched: !!u.flankViaDone,
+        };
+      }),
+      getAggressiveAxisProbe: () => {
+        const out = [];
+        for (const f of [0, 1]) {
+          const p = buildBattlePlan(f);
+          if (p) brains[f].battle = p;
+          for (const squad of [0, 1, 2]) {
+            out.push({ f, squad, aggressive: !!(p && p.aggressive), axis: battleAxisFor({ faction: f, squad, id: 9000 + squad, frontSector: 0, r: 0, c: 0 }) });
+          }
+        }
+        return out;
+      },
       getMorphGenes: () => morphGenes,
       getReproGenes: () => reproGenes,
       getMorphForm: () => [morphForm(0), morphForm(1)],
@@ -16958,7 +17314,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
         history: (t.history || []).slice(-6),
       }) : null),
       getBrains: () => brains.map(b => ({ online: b.online, core: b.core, dir: b.dir.slice(), planComplete: b.planComplete, reserve: b.reserve, reserveReleased: b.reserveReleased, localReady: b.localReady, posture: b.posture, autoWalls: b.autoWalls, lastWave: b.lastWave || null, corePlan: b.corePlan || null, lastCoreDecision: b.lastCoreDecision || null, reinforceCalls: b.reinforceCalls || 0, lastReinforceCall: b.lastReinforceCall || null, actionFeedback: (b.actionFeedback || []).slice(-8), lastFieldAttempt: b.lastFieldAttempt || null, field: b.fieldBoard ? b.fieldBoard.summary : null, fieldVoice: b.fieldVoice ? b.fieldVoice.summary : null, lastSporePick: b.lastSporePick || null, defenseAllocation: b.defenseAllocation || null, cannonQueue: b.cannonQueueSummary || null })),
-      getBattlePlans: () => brains.map(b => b.battle ? ({ target: b.battle.target, targetHp: b.battle.targetHp, targetAt: b.battle.targetAt, stalled: b.battle.stalled, axes: b.battle.axes.map(a => ({ r: a.r, c: a.c, kind: a.kind })), squads: b.battle.squads, at: b.battle.at }) : null),
+      getBattlePlans: () => brains.map(b => b.battle ? ({ target: b.battle.target, targetHp: b.battle.targetHp, targetAt: b.battle.targetAt, stalled: b.battle.stalled, axes: b.battle.axes.map(a => ({ r: a.r, c: a.c, kind: a.kind })), squads: b.battle.squads, at: b.battle.at, aggressive: !!b.battle.aggressive }) : null),
       getFrontBrains: () => brains.map(b => b.front ? ({
         target: b.front.target, at: b.front.at, revision: b.front.revision,
         squads: b.front.squads.map(s => ({ id: s.id, axis: s.axis, members: s.members.slice(), board: s.board })),
@@ -17288,7 +17644,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
 
   function animalVisualPos(a, alpha) {
     if (a.moveFromR == null || a.moveAt == null) return { r: a.r, c: a.c };
-    const rawP = Math.max(0, Math.min(1, (t - a.moveAt + alpha) / CFG.ANIMAL_MOVE_EVERY));
+    const rawP = Math.max(0, Math.min(1, (t - a.moveAt + alpha) / roleMoveEvery(a)));
     const p = rawP * rawP * (3 - 2 * rawP);
     return {
       r: wrapR(a.moveFromR + wrapDelta(a.r - a.moveFromR) * p),
@@ -17296,26 +17652,54 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     };
   }
 
-  const ROLE_COLORS = ["#6f9d84", "#b56f68", "#c58d5e", "#8e9f6e", "#6d96a4", "#8e7fa2", "#6e82a8", "#b3a06e", "#9b8db0"];
+  const ROLE_COLORS = ["#6f9d84", "#b56f68", "#c58d5e", "#8e9f6e", "#6d96a4", "#8e7fa2", "#6e82a8", "#b3a06e", "#9b8db0", "#b7a15f"];
   function animalBodyColor(a) {
     return ROLE_COLORS[a.role] || "#c4c9bd";
   }
+  function drawBug(a, x, y) {
+    const s = SCALE;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(ROLE_SCALE_X[ROLE_BUG] || 0.9, ROLE_SCALE_Y[ROLE_BUG] || 0.75);
+    const body = a.faction === 0 ? "#8d9a63" : "#a58a5e";
+    const dark = a.faction === 0 ? "#3a4630" : "#4a3828";
+    ctx.lineCap = "round";
+    // Legs: a dumb crawling bug, not a humanoid.
+    ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.06);
+    for (const lx of [-0.18, 0, 0.18]) {
+      ctx.beginPath(); ctx.moveTo(lx * s, s * 0.02); ctx.lineTo((lx - 0.12) * s, s * 0.22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx * s, s * 0.02); ctx.lineTo((lx + 0.12) * s, s * 0.22); ctx.stroke();
+    }
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, s * 0.06);
+    for (const [by, rr] of [[-0.16, 0.12], [0, 0.15], [0.16, 0.13]]) {
+      ctx.beginPath(); ctx.ellipse(0, by * s, rr * s, rr * 0.8 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.ellipse(0, -s * 0.30, s * 0.12, s * 0.10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.07, -s * 0.38); ctx.lineTo(-s * 0.15, -s * 0.50); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.07, -s * 0.38); ctx.lineTo(s * 0.15, -s * 0.50); ctx.stroke();
+    ctx.fillStyle = "#e7d98f";
+    ctx.beginPath(); ctx.arc(-s * 0.045, -s * 0.32, Math.max(0.6, s * 0.025), 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.045, -s * 0.32, Math.max(0.6, s * 0.025), 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
   function drawHumanoid(a, x, y, renderAlpha) {
+    if (a.role === ROLE_BUG) { drawBug(a, x, y); return; }
     const s = SCALE;
     const col = animalBodyColor(a);
     const dark = a.faction === 0 ? "#24332a" : "#3a2c24";
     const skin = a.faction === 0 ? "#dfe6d8" : "#ead8c4";
     ctx.save();
     ctx.translate(x, y);
-    ctx.scale(1.16, 1.16);
+    const championScale = a.champion ? CFG.CHAMPION_SCALE : 1;
+    ctx.scale((ROLE_SCALE_X[a.role] || 1.16) * championScale, (ROLE_SCALE_Y[a.role] || 1.16) * championScale);
     ctx.lineJoin = "round";
     ctx.fillStyle = "rgba(0,0,0,.38)";
     ctx.beginPath();
     ctx.ellipse(0, s * 0.34, s * 0.42, s * 0.18, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowColor = a.faction === 0 ? "rgba(140,190,160,.4)" : "rgba(200,150,120,.4)";
-    ctx.shadowBlur = s * 0.14;
-    const moving = a.moveAt != null && (t - a.moveAt) < CFG.ANIMAL_MOVE_EVERY;
+    ctx.shadowColor = a.champion ? "rgba(226,194,111,.75)" : (a.faction === 0 ? "rgba(140,190,160,.4)" : "rgba(200,150,120,.4)");
+    ctx.shadowBlur = a.champion ? s * 0.3 : s * 0.14;
+    const moving = a.moveAt != null && (t - a.moveAt) < roleMoveEvery(a);
     const stride = moving ? Math.sin((t + renderAlpha) * 2.8 + (a.home || 0) * 0.7) * s * 0.10 : 0;
     ctx.fillStyle = dark;
     ctx.fillRect(-s * 0.2 + stride, s * 0.13, s * 0.14, s * 0.23);
@@ -17337,6 +17721,55 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     ctx.fillStyle = dark;
     ctx.beginPath(); ctx.arc(-s * 0.055, -s * 0.37, Math.max(0.6, s * 0.025), 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(s * 0.055, -s * 0.37, Math.max(0.6, s * 0.025), 0, Math.PI * 2); ctx.fill();
+    // 角色头饰/装备轮廓：让 9 个兵种在低缩放下也能靠轮廓区分。
+    const acc = a.faction === 0 ? "#6f8f78" : "#9a755b";
+    if (a.role === ROLE_GUARD) {
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(0, -s * 0.42, s * 0.19, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-s * 0.22, -s * 0.44, s * 0.44, s * 0.06);
+      ctx.fillStyle = "#c9b27f"; ctx.fillRect(-s * 0.02, -s * 0.60, s * 0.04, s * 0.13);
+      ctx.fillStyle = col; ctx.fillRect(-s * 0.32, -s * 0.12, s * 0.12, s * 0.16); ctx.fillRect(s * 0.20, -s * 0.12, s * 0.12, s * 0.16);
+    } else if (a.role === ROLE_RAIDER) {
+      ctx.fillStyle = dark; ctx.fillRect(-s * 0.18, -s * 0.41, s * 0.36, s * 0.05);
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.moveTo(s * 0.14, -s * 0.41); ctx.lineTo(s * 0.44, -s * 0.32); ctx.lineTo(s * 0.16, -s * 0.31); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-s * 0.18, -s * 0.10); ctx.lineTo(-s * 0.44, s * 0.22); ctx.lineTo(-s * 0.10, s * 0.17); ctx.closePath(); ctx.fill();
+    } else if (a.role === ROLE_BOMBER) {
+      ctx.fillStyle = "#7b6655"; ctx.beginPath(); ctx.arc(0, -s * 0.44, s * 0.17, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2c2a24"; ctx.beginPath(); ctx.arc(-s * 0.06, -s * 0.38, s * 0.045, 0, Math.PI * 2); ctx.arc(s * 0.06, -s * 0.38, s * 0.045, 0, Math.PI * 2); ctx.fill();
+    } else if (a.role === ROLE_WORKER) {
+      ctx.fillStyle = "#c9b27f"; ctx.beginPath(); ctx.arc(0, -s * 0.44, s * 0.20, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-s * 0.24, -s * 0.46, s * 0.48, s * 0.06);
+      ctx.fillStyle = "#e8e2d2"; ctx.fillRect(-s * 0.03, -s * 0.63, s * 0.06, s * 0.06);
+    } else if (a.role === ROLE_CARRIER) {
+      ctx.fillStyle = "#5f7164"; ctx.beginPath(); ctx.arc(0, -s * 0.43, s * 0.20, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-s * 0.20, -s * 0.45, s * 0.40, s * 0.05);
+    } else if (a.role === ROLE_SIEGE) {
+      ctx.fillStyle = "#77746a"; ctx.beginPath(); ctx.arc(0, -s * 0.44, s * 0.22, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-s * 0.25, -s * 0.46, s * 0.50, s * 0.08);
+      ctx.fillStyle = "#c9b27f";
+      ctx.beginPath(); ctx.moveTo(-s * 0.22, -s * 0.52); ctx.lineTo(-s * 0.34, -s * 0.66); ctx.lineTo(-s * 0.12, -s * 0.55); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(s * 0.22, -s * 0.52); ctx.lineTo(s * 0.34, -s * 0.66); ctx.lineTo(s * 0.12, -s * 0.55); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = col; ctx.fillRect(-s * 0.34, -s * 0.12, s * 0.14, s * 0.18); ctx.fillRect(s * 0.20, -s * 0.12, s * 0.14, s * 0.18);
+    } else if (a.role === ROLE_ENGINEER) {
+      ctx.fillStyle = "#6f808a"; ctx.beginPath(); ctx.arc(0, -s * 0.44, s * 0.18, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-s * 0.20, -s * 0.46, s * 0.40, s * 0.06);
+      ctx.fillStyle = "#2c2a24"; ctx.beginPath(); ctx.arc(-s * 0.06, -s * 0.37, s * 0.045, 0, Math.PI * 2); ctx.arc(s * 0.06, -s * 0.37, s * 0.045, 0, Math.PI * 2); ctx.fill();
+    } else if (a.role === ROLE_SPITTER) {
+      ctx.fillStyle = "#7b6d59"; ctx.fillRect(-s * 0.16, -s * 0.39, s * 0.32, s * 0.07);
+      ctx.fillStyle = "#2c2a24"; ctx.beginPath(); ctx.arc(-s * 0.06, -s * 0.37, s * 0.04, 0, Math.PI * 2); ctx.arc(s * 0.06, -s * 0.37, s * 0.04, 0, Math.PI * 2); ctx.fill();
+    } else if (a.role === ROLE_HEAVY_ARCHER) {
+      ctx.fillStyle = "#6b5f4e"; ctx.beginPath(); ctx.arc(0, -s * 0.43, s * 0.21, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-s * 0.21, -s * 0.45, s * 0.42, s * 0.06);
+      ctx.fillStyle = "#c9b27f"; ctx.beginPath(); ctx.moveTo(s * 0.10, -s * 0.55); ctx.lineTo(s * 0.30, -s * 0.75); ctx.lineTo(s * 0.20, -s * 0.50); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#7b6655"; ctx.fillRect(-s * 0.38, -s * 0.22, s * 0.14, s * 0.36);
+      ctx.fillStyle = "#c9b27f"; ctx.fillRect(-s * 0.34, -s * 0.30, s * 0.03, s * 0.13); ctx.fillRect(-s * 0.29, -s * 0.32, s * 0.03, s * 0.15); ctx.fillRect(-s * 0.24, -s * 0.29, s * 0.03, s * 0.12);
+    }
+    if (a.champion) {
+      ctx.fillStyle = "#e2c26f"; ctx.strokeStyle = "#7a5c2e"; ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.18, -s * 0.55); ctx.lineTo(-s * 0.23, -s * 0.73); ctx.lineTo(-s * 0.09, -s * 0.63);
+      ctx.lineTo(0, -s * 0.79); ctx.lineTo(s * 0.09, -s * 0.63); ctx.lineTo(s * 0.23, -s * 0.73);
+      ctx.lineTo(s * 0.18, -s * 0.55); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
     // Faction trim stays muted green/clay while the torso color identifies the role.
     ctx.strokeStyle = a.faction === 0 ? "#9fbfa8" : "#c8a184";
     ctx.lineWidth = Math.max(1, s * 0.055);
@@ -18876,7 +19309,7 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     if (here.length) {
       parts.push("<b>士兵</b>");
       for (const a of here) {
-        parts.push(ROLE_LABEL[a.role] + (a.elite ? "·精锐" : "") + " HP " + Math.max(0, a.hp) + "/" + animalMaxHp(a) + " · " + taskLabelFor(a));
+        parts.push(ROLE_LABEL[a.role] + (a.champion ? "·冠军" : "") + (a.elite ? "·精锐" : "") + " HP " + Math.max(0, a.hp) + "/" + animalMaxHp(a) + " · " + taskLabelFor(a));
       }
     }
     parts.push("格 (" + row + "," + col + ")");
@@ -19189,13 +19622,6 @@ main > .panel{grid-column:2;grid-row:1;width:auto}
     if (!el) continue;
     el.value = manualStart[idx];
     el.addEventListener("change", (e) => { manualStart[idx] = Number(e.target.value) || 0; });
-  }
-  const startArEl = document.getElementById("startAr"), startBrEl = document.getElementById("startBr");
-  if (startArEl && startBrEl) {
-    startArEl.addEventListener("change", () => {
-      manualStart[2] = manualStart[0];
-      startBrEl.value = manualStart[0];
-    });
   }
   const applyStart = document.getElementById("btnApplyStart");
   if (applyStart) applyStart.addEventListener("click", () => { resetSim(); acc = 0; render(); });
